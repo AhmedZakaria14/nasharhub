@@ -303,6 +303,11 @@ routes.forEach(route => {
     html = html.replace('</head>', `${schemaScript}</head>`);
   }
 
+  if (route.path === '/lp/web-design') {
+    // Replace both the head loader and its noscript fallback on this route only.
+    html = html.replaceAll('GTM-WHLTNMP4', 'GTM-MR34BL5Z');
+  }
+
   // Write out directory and index.html
   // E.g. dist/services/google/index.html
   const routeRelPath = route.path.startsWith('/') ? route.path.slice(1) : route.path;

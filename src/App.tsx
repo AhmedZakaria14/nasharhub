@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation, useNavigate, useParams, Outlet, Navigate } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
@@ -81,6 +81,16 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
 function App() {
   const [lang, setLang] = useState<Language>('ar');
   const location = useLocation();
+  const isWebDesignLanding = location.pathname.replace(/\/$/, '') === '/lp/web-design';
+  const initialLandingDocument = useRef(isWebDesignLanding);
+  const needsNewDocument = initialLandingDocument.current !== isWebDesignLanding;
+
+  useEffect(() => {
+    // GTM belongs to the HTML document. Crossing this route boundary needs a
+    // new document so the previous container cannot persist into the next page.
+    if (needsNewDocument) window.location.reload();
+  }, [needsNewDocument]);
+
   const navigate = useNavigate();
 
   // Set RTL direction on body when language changes
@@ -197,6 +207,10 @@ function App() {
         // Otherwise, if we are not on the home page, navigate to home first
         if (location.pathname !== '/') {
           e.preventDefault();
+          if (isWebDesignLanding) {
+            window.location.assign(`/${anchor.hash}`);
+            return;
+          }
           navigate('/');
           // We need a small timeout to let the main view render before scrolling
           setTimeout(() => {
@@ -212,7 +226,7 @@ function App() {
 
     document.addEventListener('click', handleAnchorClick);
     return () => document.removeEventListener('click', handleAnchorClick);
-  }, [location.pathname, navigate]);
+  }, [isWebDesignLanding, location.pathname, navigate]);
 
   const handlePlatformClick = (id: string) => {
     navigate(`/services/${id}`);
@@ -245,6 +259,8 @@ function App() {
     // Inject analytics only on client-side
     import('@vercel/analytics').then(({ inject }) => inject());
   }, []);
+
+  if (needsNewDocument) return null;
 
   return (
     <Suspense fallback={null}>
