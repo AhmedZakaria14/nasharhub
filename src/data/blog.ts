@@ -1,7 +1,10 @@
 import { BlogPost } from '../types';
 import { newArticles } from './newArticles';
+import { articlesDecember } from './articlesDecember';
+import blogPhotoCredits from './blog-photo-credits.json';
 
-export const blogPosts: BlogPost[] = [
+const posts: BlogPost[] = [
+  ...articlesDecember,
   {
     "id": "post-1",
     "slug": "how-to-choose-google-ads-expert",
@@ -476,3 +479,9 @@ export const blogPosts: BlogPost[] = [
   },
   ...newArticles
 ];
+
+export const blogPosts: BlogPost[] = posts.map(post => ({
+  ...post,
+  image: `/blog-images/${post.slug}.webp`,
+  imageCredit: blogPhotoCredits[post.slug as keyof typeof blogPhotoCredits],
+}));

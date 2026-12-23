@@ -22,7 +22,7 @@ export const Blog: React.FC<BlogProps> = ({ lang, onBack }) => {
       description: lang === 'en' ? 'Read the latest insights, practical strategies, and tips on SEO, Google Ads, and ecommerce development.' : 'اقرأ أحدث المقالات والأدلة العملية حول التسويق الرقمي، إعلانات جوجل، السيو وتصميم المواقع والمتاجر للشركات في السعودية والخليج ومختلف الأسواق.',
       keywords: lang === 'en' ? 'Digital Marketing Blog, SEO Tips, Google Ads Guide, E-commerce UX, Web Design, Nashar Hub' : 'مدونة التسويق الرقمي, نصائح سيو, اعلانات جوجل, تصميم مواقع, متجر الكتروني, نشار هب',
       url: 'https://nasharhub.com/blog',
-      image: 'https://nasharhub.com/og-image.jpg'
+      image: `https://nasharhub.com${blogPosts[0].image}`
     });
   }, [lang]);
 
@@ -68,12 +68,14 @@ export const Blog: React.FC<BlogProps> = ({ lang, onBack }) => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
             {blogPosts.map((post, index) => (
-              <Reveal key={post.id} delay={index * 100}>
+              <Reveal key={post.id} delay={Math.min(index, 3) * 100}>
                 <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-[#d1ccc0] flex flex-col h-full group hover:border-[#1677d2] transition-colors">
                   <Link to={`/blog/${post.slug}`} className={`block relative h-64 overflow-hidden shrink-0 ${post.image.startsWith('/assets/') ? 'bg-white' : 'bg-[#0b1020]'}`}>
                     <img 
                       src={post.image} 
-                      alt={`${post.title[lang]} - ${post.tags.join(', ')}`} 
+                      alt={post.imageCredit?.alt || post.title[lang]}
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                      decoding="async"
                       className={`w-full h-full ${post.image.startsWith('/assets/') ? 'object-contain p-1' : 'object-cover'} transform group-hover:scale-105 transition-transform duration-500`}
                     />
                 </Link>

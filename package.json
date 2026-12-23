@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build && cp dist/index.html dist/fallback.html && tsx prerender.js",
+    "build": "vite build && cp dist/index.html dist/fallback.html && node --import tsx prerender.js",
     "preview": "vite preview",
     "start": "NODE_ENV=production tsx server.ts",
     "lint": "tsc --noEmit"

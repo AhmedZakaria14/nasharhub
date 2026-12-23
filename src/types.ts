@@ -60,6 +60,8 @@ export interface BlogPost {
   date: string;
   tags: string[];
   image: string;
+  seoTitle?: { en: string; ar: string };
+  imageCredit?: { source: string; credit: string; alt: string | null };
   isHtml?: boolean;
 }
 

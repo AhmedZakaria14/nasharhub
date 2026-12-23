@@ -65,7 +65,7 @@ export const BlogPost: React.FC<BlogPostProps> = ({ lang, onBack }) => {
     }
 
     window.scrollTo(0, 0);
-    const rawPostTitle = post.title[lang];
+    const rawPostTitle = post.seoTitle?.[lang] ?? post.title[lang];
     const cleanPostTitle = rawPostTitle.includes('نشار هب') || rawPostTitle.includes('Nashar Hub')
       ? rawPostTitle
       : `${rawPostTitle} | ${lang === 'ar' ? 'نشار هب' : 'Nashar Hub'}`;
@@ -212,10 +212,15 @@ export const BlogPost: React.FC<BlogPostProps> = ({ lang, onBack }) => {
             <div className={`relative w-full ${post.image.startsWith('/assets/') ? 'bg-white' : 'aspect-[16/9] max-h-[460px] bg-[#0b1020]'} rounded-lg overflow-hidden border border-[#d1ccc0] mt-6`}>
               <img 
                 src={post.image} 
-                alt={`${post.title[lang]} - ${post.tags.join(', ')}`} 
+                alt={post.imageCredit?.alt || post.title[lang]}
                 className={post.image.startsWith('/assets/') ? 'w-full h-auto object-contain block' : 'w-full h-full object-cover object-center'}
               />
             </div>
+          {post.imageCredit && (
+              <a className="mt-2 inline-block text-xs text-[#667078] hover:underline" href={post.imageCredit.source} target="_blank" rel="noopener noreferrer">
+                {post.imageCredit.credit}
+              </a>
+            )}
           </header>
 
           {/* Quick Contact & WhatsApp Action Banner */}

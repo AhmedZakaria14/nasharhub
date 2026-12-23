@@ -1,6 +1,33 @@
 import fs from 'fs';
 import path from 'path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import ReactMarkdown from 'react-markdown';
 import { blogPosts } from './src/data/blog';
+
+const origin = 'https://nasharhub.com';
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, character => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[character]));
+
+function articleBody(post) {
+  const content = post.isHtml
+    ? post.content.ar
+    : renderToStaticMarkup(createElement(ReactMarkdown, {
+      components: { h1: ({ node, ...props }) => createElement('h2', props) },
+      children: post.content.ar,
+    }));
+  const title = !post.isHtml || !/<h1\b/i.test(content)
+    ? `<h1>${escapeHtml(post.title.ar)}</h1>`
+    : '';
+  const alt = escapeHtml(post.imageCredit?.alt || post.title.ar);
+  return `<main lang="ar" dir="rtl" style="max-width:64rem;margin:0 auto;padding:2rem">
+    <nav aria-label="مسار الصفحة"><a href="/">الرئيسية</a> / <a href="/blog">المدونة</a></nav>
+    <article>${title}<p>${escapeHtml(post.excerpt.ar)}</p>
+      <img src="${escapeHtml(post.image)}" alt="${alt}" width="1200" height="630" style="max-width:100%;height:auto">
+      <div class="${post.isHtml ? 'article-html-content' : 'markdown-body'}">${content}</div>
+    </article></main>`;
+}
 
 // Core static routes with their SEO metadata
 const routes = [
@@ -103,7 +130,7 @@ const routes = [
 
 // Dynamically add all blog post articles for SEO pre-rendering
 blogPosts.forEach(post => {
-  const rawTitle = post.title?.ar || 'مدونة نشار هب';
+  const rawTitle = post.seoTitle?.ar || post.title?.ar || 'مدونة نشار هب';
   const title = rawTitle.includes('نشار هب') ? rawTitle : `${rawTitle} | نشار هب`;
   const description = post.excerpt?.ar || '';
   const keywords = post.tags ? post.tags.join(', ') : 'نشار هب, تسويق الكتروني, سيو, برمجة مواقع, اعلانات جوجل';
@@ -114,6 +141,8 @@ blogPosts.forEach(post => {
     description,
     keywords,
     image: absoluteImage,
+    imageAlt: post.imageCredit?.alt || post.title.ar,
+    body: articleBody(post),
     schema: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -167,6 +196,15 @@ if (!fs.existsSync(templatePath)) {
 }
 
 const baseHtml = fs.readFileSync(templatePath, 'utf-8');
+const blogRoute = routes.find(route => route.path === '/blog');
+if (blogRoute) {
+  blogRoute.image = `${origin}${blogPosts[0].image}`;
+  blogRoute.imageAlt = blogPosts[0].imageCredit?.alt || blogPosts[0].title.ar;
+  blogRoute.body = `<main lang="ar" dir="rtl" style="max-width:64rem;margin:0 auto;padding:2rem">
+    <h1>مدونة نشار هب</h1>
+    <ul>${blogPosts.map(post => `<li><a href="/blog/${post.slug}">${escapeHtml(post.title.ar)}</a></li>`).join('')}</ul>
+  </main>`;
+}
 
 console.log('Generating pre-rendered HTML files for sitemap routes...');
 
@@ -195,15 +233,15 @@ routes.forEach(route => {
   if (route.title) {
     html = html.replace(
       /<title>[^<]*<\/title>/i,
-      `<title>${route.title}</title>`
+      `<title>${escapeHtml(route.title)}</title>`
     );
     html = html.replace(
       /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:title" content="${route.title}" />`
+      `<meta property="og:title" content="${escapeHtml(route.title)}" />`
     );
     html = html.replace(
       /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:title" content="${route.title}" />`
+      `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`
     );
   }
 
@@ -211,15 +249,15 @@ routes.forEach(route => {
   if (route.description) {
     html = html.replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="description" content="${route.description}" />`
+      `<meta name="description" content="${escapeHtml(route.description)}" />`
     );
     html = html.replace(
       /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:description" content="${route.description}" />`
+      `<meta property="og:description" content="${escapeHtml(route.description)}" />`
     );
     html = html.replace(
       /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:description" content="${route.description}" />`
+      `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
     );
   }
 
@@ -235,21 +273,33 @@ routes.forEach(route => {
     );
   }
 
+  if (route.imageAlt) {
+    html = html.replace(/(<meta property="og:image:alt" content=")[^"]*(")/i, (_, before, after) =>
+      before + escapeHtml(route.imageAlt) + after);
+    html = html.replace('property="og:image:type" content="image/jpeg"', 'property="og:image:type" content="image/webp"');
+  }
+
+  if (route.body) {
+    html = html.replace(/(<div id="root">)[\s\S]*?(<\/div>\s*(?:<script|<\/body>))/i,
+      (_, opening, closing) => opening + route.body + closing);
+  }
+
   // Replace Keywords if provided
   if (route.keywords) {
     if (html.includes('name="keywords"')) {
       html = html.replace(
         /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i,
-        `<meta name="keywords" content="${route.keywords}" />`
+        `<meta name="keywords" content="${escapeHtml(route.keywords)}" />`
       );
     } else {
-      html = html.replace('</head>', `    <meta name="keywords" content="${route.keywords}" />\n  </head>`);
+      html = html.replace('</head>', `    <meta name="keywords" content="${escapeHtml(route.keywords)}" />\n  </head>`);
     }
   }
 
   // Inject route schema if provided
   if (route.schema) {
-    const schemaScript = `    <script type="application/ld+json">\n${JSON.stringify(route.schema, null, 2)}\n    </script>\n`;
+    const scriptId = route.schema['@type'] === 'BlogPosting' ? ' id="article-schema"' : '';
+    const schemaScript = `    <script type="application/ld+json"${scriptId}>\n${JSON.stringify(route.schema, null, 2).replace(/</g, '\\u003c')}\n    </script>\n`;
     html = html.replace('</head>', `${schemaScript}</head>`);
   }
 

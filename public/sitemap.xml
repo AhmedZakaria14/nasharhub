@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nasharhub.com/</loc>
     <changefreq>daily</changefreq>
@@ -92,207 +92,241 @@
   </url>
   <url>
     <loc>https://nasharhub.com/blog/how-to-choose-google-ads-expert</loc>
-    <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/how-to-choose-google-ads-expert.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/google-ads-step-by-step-guide</loc>
-    <lastmod>2026-07-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/google-ads-step-by-step-guide.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/how-to-create-engaging-google-ads</loc>
-    <lastmod>2026-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/how-to-create-engaging-google-ads.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/steps-to-create-google-ad-and-avoid-errors</loc>
-    <lastmod>2026-07-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/steps-to-create-google-ad-and-avoid-errors.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/how-to-choose-digital-marketing-company</loc>
-    <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/how-to-choose-digital-marketing-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-company-in-riyadh-growth</loc>
-    <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-company-in-riyadh-growth.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/best-digital-marketing-company-for-your-needs</loc>
-    <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/best-digital-marketing-company-for-your-needs.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/best-marketing-company-in-riyadh-for-your-goals</loc>
-    <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/best-marketing-company-in-riyadh-for-your-goals.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/importance-of-digital-marketing-agency-in-business</loc>
-    <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/importance-of-digital-marketing-agency-in-business.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/medical-marketing-company-for-healthcare-growth</loc>
-    <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/medical-marketing-company-for-healthcare-growth.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/why-you-need-web-design-company</loc>
-    <lastmod>2024-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/why-you-need-web-design-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/web-design-company-in-riyadh</loc>
-    <lastmod>2024-03-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/web-design-company-in-riyadh.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/why-you-need-web-programming-company</loc>
-    <lastmod>2024-03-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/why-you-need-web-programming-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/best-web-design-company</loc>
-    <lastmod>2024-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/best-web-design-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/e-commerce-design-company-builds-your-project</loc>
-    <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/e-commerce-design-company-builds-your-project.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/what-website-creation-company-offers</loc>
-    <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/what-website-creation-company-offers.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/affordable-professional-web-design-company</loc>
-    <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/affordable-professional-web-design-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/importance-of-hiring-seo-company</loc>
-    <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/importance-of-hiring-seo-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/best-seo-specialist-for-your-website</loc>
-    <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/best-seo-specialist-for-your-website.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/marketing-and-design-company-in-saudi</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/marketing-and-design-company-in-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-agency-in-saudi</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-agency-in-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-company-in-jeddah</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-company-in-jeddah.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-company-in-riyadh</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-company-in-riyadh.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/web-design-companies-in-saudi</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/web-design-companies-in-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/website-design-company-guide</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/website-design-company-guide.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-services-saudi</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-services-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/advertising-and-marketing-companies-in-saudi</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/advertising-and-marketing-companies-in-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-companies-in-saudi</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-companies-in-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/web-design-company-in-jeddah</loc>
-    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/web-design-company-in-jeddah.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/web-and-app-development-company</loc>
-    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/web-and-app-development-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/ready-made-ecommerce-store-design</loc>
-    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/ready-made-ecommerce-store-design.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/contracting-company-website-design</loc>
-    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/contracting-company-website-design.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/product-marketing-companies-in-uae</loc>
-    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/product-marketing-companies-in-uae.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/search-engine-optimization-company</loc>
-    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/search-engine-optimization-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/payment</loc>
@@ -301,182 +335,287 @@
   </url>
   <url>
     <loc>https://nasharhub.com/blog/food-products-marketing-company</loc>
-    <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/food-products-marketing-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/e-commerce-store-design-companies</loc>
-    <lastmod>2026-09-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/e-commerce-store-design-companies.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/web-and-app-design-company-saudi</loc>
-    <lastmod>2026-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/web-and-app-design-company-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/website-design-company-in-jeddah-2026</loc>
-    <lastmod>2026-09-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/website-design-company-in-jeddah-2026.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-companies-in-uae</loc>
-    <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-companies-in-uae.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/marketing-companies-in-qatar</loc>
-    <lastmod>2026-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/marketing-companies-in-qatar.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/search-engine-optimization-services-saudi</loc>
-    <lastmod>2026-09-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/search-engine-optimization-services-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-companies-saudi-2026</loc>
-    <lastmod>2026-09-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-companies-saudi-2026.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/specialized-digital-marketing-companies</loc>
-    <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/specialized-digital-marketing-companies.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/marketing-consulting-company-saudi</loc>
-    <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/marketing-consulting-company-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/advertising-marketing-company-saudi</loc>
-    <lastmod>2026-09-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/advertising-marketing-company-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-firm-saudi</loc>
-    <lastmod>2026-09-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-firm-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-office-saudi</loc>
-    <lastmod>2026-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-office-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/website-design-service-saudi-2026</loc>
-    <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/website-design-service-saudi-2026.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/website-design-companies-saudi-2026</loc>
-    <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/website-design-companies-saudi-2026.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/web-development-companies-saudi</loc>
-    <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/web-development-companies-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/website-creation-company-saudi</loc>
-    <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/website-creation-company-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/saudi-web-design-company</loc>
-    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/saudi-web-design-company.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/website-design-company-saudi-2026</loc>
-    <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/website-design-company-saudi-2026.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/real-estate-website-design</loc>
-    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/real-estate-website-design.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/seo-specialist-saudi</loc>
-    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/seo-specialist-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-expert-saudi</loc>
-    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-expert-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/digital-marketing-consultant-saudi</loc>
-    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-consultant-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/professional-digital-marketer-saudi</loc>
-    <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/professional-digital-marketer-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/web-designer-saudi</loc>
-    <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/web-designer-saudi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/search-engine-marketing-seo</loc>
-    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/search-engine-marketing-seo.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/professional-website-design</loc>
-    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/professional-website-design.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/medical-website-design</loc>
-    <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/medical-website-design.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/real-estate-portal-design</loc>
-    <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/real-estate-portal-design.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nasharhub.com/blog/ready-made-school-website-design</loc>
-    <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/ready-made-school-website-design.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/marketing-agency-riyadh</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/marketing-agency-riyadh.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/digital-marketing-agency-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-agency-guide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/marketing-agency-jeddah</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/marketing-agency-jeddah.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/digital-marketing-agency-qatar</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-agency-qatar.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/digital-marketing-agency-dubai</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-agency-dubai.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/top-marketing-companies-riyadh</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/top-marketing-companies-riyadh.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/digital-marketing-and-seo-company-riyadh</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-and-seo-company-riyadh.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/digital-marketing-services-for-businesses</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-services-for-businesses.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/google-ads-agency-saudi</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/google-ads-agency-saudi.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/google-ads-campaign-specialist</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/google-ads-campaign-specialist.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/marketing-company-dammam</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/marketing-company-dammam.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/digital-marketing-company-makkah</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-company-makkah.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/digital-marketing-firm-riyadh</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-firm-riyadh.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/digital-marketing-advisor</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/digital-marketing-advisor.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nasharhub.com/blog/web-design-company-dammam</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://nasharhub.com/blog-images/web-design-company-dammam.webp</image:loc></image:image>
   </url>
 </urlset>
