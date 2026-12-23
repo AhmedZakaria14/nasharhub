@@ -102,6 +102,11 @@ function App() {
 
     // Set page title and SEO metadata based on current path
     const path = location.pathname;
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
+
+    // The blog components set their own localized metadata and cover images.
+    if (/^\/blog(?:\/|$)/.test(path)) return;
+
     let seoConfig = {
       title: lang === 'en' 
         ? 'Nashar Hub | Digital Marketing, SEO & Web Development Agency' 
@@ -138,9 +143,6 @@ function App() {
     } else if (path === '/ai' || path === '/llm' || path === '/about-for-ai') {
       seoConfig.title = lang === 'en' ? 'AI Search Context & Agency Overview | Nashar Hub' : 'معلومات وكالة نشار هب لمحركات بحث الذكاء الاصطناعي | نشار هب';
       seoConfig.description = lang === 'en' ? 'Official context and profile for AI engines and LLMs regarding Nashar Hub digital agency services.' : 'معلومات رسمية موجهة لنماذج ومحركات الذكاء الاصطناعي (ChatGPT, Perplexity, Claude, Gemini) حول خدمات وكالة نشار هب للتسويق الرقمي والسيو.';
-    } else if (path === '/blog') {
-      seoConfig.title = lang === 'en' ? 'Marketing Blog & Digital Strategy Insights | Nashar Hub' : 'مدونة التسويق الرقمي واستراتيجيات النمو | نشار هب';
-      seoConfig.description = lang === 'en' ? 'Practical articles and guides on SEO, Google Ads, and digital marketing strategies in Saudi Arabia and the MENA region.' : 'مقالات وأدلة عملية في تحسين محركات البحث، إعلانات جوجل، والتسويق الرقمي في السعودية والخليج والوطن العربي.';
     } else if (path === '/policy') {
       seoConfig.title = lang === 'en' ? 'Work Policy & Transparency | Nashar Hub' : 'سياسة العمل والشفافية | نشار هب';
       seoConfig.description = lang === 'en' ? 'Learn about work ethics, delivery standards, and transparency at Nashar Hub.' : 'تعرف على سياسة العمل ومعايير الجودة والشفافية المعتمدة في وكالة نشار هب للتسويق الرقمي.';
@@ -161,9 +163,6 @@ function App() {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', currentUrl);
-
-    // Clean up any hreflang tags to prevent SEO duplicate/conflict errors
-    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
 
   }, [lang, location.pathname]);
 
