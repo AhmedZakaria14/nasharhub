@@ -306,6 +306,15 @@ routes.forEach(route => {
   if (route.path === '/lp/web-design') {
     // Replace both the head loader and its noscript fallback on this route only.
     html = html.replaceAll('GTM-WHLTNMP4', 'GTM-MR34BL5Z');
+    // Configure Ads through the Google tag already loaded in the head.
+    const analyticsConfig = "gtag('config', 'G-WDWJD3FLRZ');";
+    if (!html.includes(analyticsConfig)) {
+      throw new Error('Missing Google tag initialization for the web design landing page');
+    }
+    html = html.replace(
+      analyticsConfig,
+      analyticsConfig + "\n      gtag('config', 'AW-17733735206');"
+    );
   }
 
   // Write out directory and index.html
