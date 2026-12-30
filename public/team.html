@@ -241,13 +241,13 @@ function setupProfiles(){
  platforms.push(name+' • Custom Code');reasons.push(benefit);prompts.push(question);alternatives.push(1)
  })
 }
-const hostingGuide={"0": ["Vercel Pro", "Hostinger"], "1": ["Vercel Pro", "Hostinger"], "31": ["Vercel Pro", "Hostinger"], "6": ["مدمجة بالمنصة", "مدمجة بالمنصة"], "4": ["Hostinger VPS", "Hostinger"], "13": ["Vercel Pro", "Hostinger"], "20": ["Hostinger VPS", "Hostinger"], "30": ["Hostinger VPS", "Hostinger"]}
+const hostingGuide={"0": ["Vercel", "Hostinger"], "1": ["Vercel", "Hostinger"], "31": ["Vercel", "Hostinger"], "6": ["مدمجة بالمنصة", "مدمجة بالمنصة"], "4": ["Hostinger", "Hostinger"], "13": ["Vercel", "Hostinger"], "20": ["Hostinger", "Hostinger"], "30": ["Hostinger", "Hostinger"]}
 function hostingFor(i,side,title,stack){
  if(hostingGuide[i])return hostingGuide[i][side]
  if(i===9||i===10)return 'الاستضافة الحالية بعد فحصها'
  if(/Shopify|Salla|سلة|Easy Orders/i.test(title))return 'مدمجة بالمنصة'
  if(/WordPress|WooCommerce|PHP|ووردبريس/i.test(title+' '+stack))return 'Hostinger'
- return /WebSocket|FFmpeg|Python|Docker|Redis|Node.js/i.test(stack)?'Hostinger VPS':'Vercel Pro'
+ return /WebSocket|FFmpeg|Python|Docker|Redis|Node.js/i.test(stack)?'Hostinger':'Vercel'
 }
 function compareOptions(i,j,pages,items,tech,low,high){
  const rule=sales[i]
@@ -307,7 +307,7 @@ function compareOptions(i,j,pages,items,tech,low,high){
  grid.replaceChildren()
  function card(title,tech,min,max,points,label,side){
  const host=hostingFor(i,side,title,tech)
- const note=host==='Vercel Pro'?(/PostgreSQL/.test(tech)?'قاعدة البيانات خدمة منفصلة عند استخدامها.':'مناسبة لنشر الواجهة التجارية.'):host==='Hostinger VPS'?'خادم خاص يحتاج إدارة وتحديثات ونسخًا احتياطية.':host==='Hostinger'?'نراجع حدود الباقة والنسخ الاحتياطي قبل الإطلاق.':host==='مدمجة بالمنصة'?'لا يلزم شراء استضافة إضافية للمتجر العادي.':'نراجع توافق الباقة قبل النقل.'
+ const note=host==='Vercel'&&/PostgreSQL/.test(tech)?'قاعدة البيانات خدمة منفصلة عند استخدامها.':host==='مدمجة بالمنصة'?'لا يلزم شراء استضافة إضافية للمتجر العادي.':'نراجع احتياجات الموقع والنسخ الاحتياطي قبل الإطلاق.'
  
  const box=document.createElement('article')
  for(const [tag,value] of [['small',label],['h3',title],['b',min+' إلى '+max+' يوم عمل'],['p',tech],['div','الاستضافة • '+host],['p',note],['p','الميزة • '+points[0]],['p','القيد • '+points[1]]]){
@@ -339,7 +339,7 @@ let turns=[], pending='', busy=false, conversationId=''
 const inputs=['kind','pages','items','size','client']
 const normalize=s=>s.toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[أإآ]/g,'ا').trim()
 function branded(text){
- return String(text).replace(/Supabase و|Cloudflare |Workers AI|Firebase/gi,'').replace(/Cloudflare|Supabase/gi,'النظام')
+ return String(text).replace(/Hostinger VPS|Vercel Pro/gi,x=>x.split(' ')[0]).replace(/Supabase و|Cloudflare |Workers AI|Firebase/gi,'').replace(/Cloudflare|Supabase/gi,'النظام')
 }
 function highlight(node,text){
  const pattern=/(Docker|Linux|Redis|WebSockets|Django|FastAPI|FFmpeg|Laravel|NestJS|WebRTC|PostGIS|PostgreSQL|MariaDB|MySQL|SQLite|WordPress|Shopify|Salla|Easy Orders|WooCommerce|Custom Code|Next\.js|React|Node\.js|JavaScript|TypeScript|Python|HTML|CSS|PHP|Liquid|REST API|WebP|CDN|CRM|سلة|ووردبريس|شوبيفاي)/gi
