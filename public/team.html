@@ -123,7 +123,7 @@ async function openDesk(user){
  notice('جاري التحقق من عضوية الفريق…')
  const data=await api('open')
  if(user!==session?.user)return
- guide=data.guide;times=data.times;setupProfiles()
+ guide=data.guide;times=data.times;setupProfiles();installSales()
  historyKey='estimates:'+user.id
  records=[];versions.clear();renderHistory()
 
@@ -131,7 +131,7 @@ async function openDesk(user){
  $('rule').replaceChildren()
  guide.forEach(([name],i)=>{
  $('kind').add(new Option(name,i))
- sizes.forEach((size,j)=>$('rule').add(new Option(name+' · '+size,i+'-'+j)))
+ if(!sales[i])sizes.forEach((size,j)=>$('rule').add(new Option(name+' · '+size,i+'-'+j)))
  })
  $('admin').hidden=$('settings').hidden=!data.admin
  $('emails').value=data.team.join('\n')
@@ -168,7 +168,7 @@ $('save').onclick=async()=>{
  notice('تم حفظ الصلاحيات والمدد.')
  }catch(e){notice(e.message)}
 }
-const profiles=[["شبكة اجتماعية","فيس ?بوك","Facebook","حسابات ومنشورات وتعليقات وإبلاغ عن المحتوى","Node.js وRedis","45,70","WordPress + BuddyPress","20,35","التحكم في خصوصية المنشورات وترتيب الخلاصة","متابعة الإشراف والأداء مع نمو التفاعل","المجموعات والملفات الشخصية","تخصيص الخلاصة والخصوصية محدود","هل النسخة الأولى محتاجة رسائل فورية أو فيديو؟"],["سوق متعدد البائعين","امازون","Amazon","بائعون ومنتجات وعمولات وطلبات","NestJS وRedis","50,85","WooCommerce + Dokan","24,42","مرونة العمولات وتقسيم الطلبات","اختبارات التسويات والمرتجعات","واجهات البائعين","قواعد العمولات المركبة","هل كل بائع يشحن بنفسه؟"],["منصة تعليمية","يوديمي","Udemy","دورات واختبارات ومتابعة تقدم","Django","32,55","Moodle","14,28","تخصيص رحلة التعلم والتقييم","بناء أدوات المدرس","الاختبارات وبنوك الأسئلة","تخصيص واجهة الطالب","هل فيه بث مباشر للمحاضرات؟"],["منصة فيديو","يوتيوب","YouTube","رفع فيديو ومكتبة وتشغيل وقنوات","Node.js وFFmpeg وHLS","55,90","PeerTube","25,45","التحكم في توصيات الفيديو والوصول","تكلفة المعالجة والتخزين","الترميز والقنوات","تخصيص التوصيات","هل الفيديو مسجل فقط ولا فيه بث مباشر؟"],["خدمة اشتراكات SaaS","ساس","SaaS","حسابات شركات وصلاحيات وخطط استخدام","NestJS","40,70","Laravel + Cashier","25,45","عزل بيانات الشركات وتخصيص الباقات","تطوير الفوترة ومراقبة الاستخدام","دورات الفوترة","قياس الاستهلاك المركب","هل الفوترة ثابتة أم حسب الاستخدام؟"],["تطبيق توصيل ونقل","اوبر","Uber","طلبات ومندوبون وخريطة وتتبع عبر الويب","Node.js وPostGIS وWebSockets","55,90","Laravel + PostGIS","40,65","تخصيص التوزيع والتتبع المباشر","تكلفة الخرائط واختبار التزامن","إدارة الطلبات","التتبع عالي التردد","هل فيه تطبيقات موبايل مستقلة مع الويب؟"],["منصة عمل حر","خمسات","Upwork","مستقلون وعروض ومراحل تسليم","Django","45,75","WordPress + HivePress","20,35","مسارات التعاقد والنزاعات","تعقيد الدفع المرحلي","ملفات مقدمي الخدمة","مراحل التعاقد الخاصة","هل الدفع يتم داخل المنصة؟"],["بوابة وظائف","وظائف","Indeed","سير ذاتية وإعلانات وتقديم وفرز","Django","28,50","WordPress + WP Job Manager","12,24","تخصيص الفرز ومراحل التعيين","إدارة صلاحيات ملفات المتقدمين","نشر الوظائف","الفرز المعقد","هل الشركات هتدير المتقدمين من حساباتها؟"],["منصة حجوزات وإقامات","اير بي ان بي","Airbnb","وحدات وتقويم وأسعار موسمية وحجز","Node.js وPostGIS","45,75","WordPress + WooCommerce Bookings","20,38","تسعير موسمي وتقويم لكل وحدة","منع تعارض الحجوزات","تقويم الحجوزات","الربط بقنوات بيع متعددة","هل مطلوب مزامنة تقويم خارجي؟"],["إدارة أعمال CRM وERP","ادارة العملاء","ERP","عملاء ومهام وصلاحيات وتقارير","Django","40,75","ERPNext","18,40","مطابقة دورة العمل الداخلية","صيانة التقارير والصلاحيات","وحدات الأعمال الجاهزة","تغيير دورة عمل الوحدة","ما الأقسام المطلوبة في أول إصدار؟"],["رسائل ومحادثات","واتساب","WhatsApp","محادثات فورية ومجموعات وتنبيهات","Node.js وWebSockets وRedis","38,65","Matrix + Element","18,35","تخصيص الأدوار وتجربة المحادثة","مزامنة الرسائل بين الأجهزة","المحادثات والمجموعات","تخصيص الواجهة","هل تحتاج مكالمات صوت أو فيديو؟"],["منتدى ومجتمع","منتدى","Reddit","أقسام ونقاشات وتصويت وإشراف","Django","25,45","Discourse","10,22","تخصيص الترتيب والتصويت","بناء أدوات الإشراف","البلاغات والإشراف","آلية ترتيب مخصصة","المحتوى عام ولا للأعضاء فقط؟"],["بوابة خدمات وموافقات","بوابة خدمات","portal","نماذج ومستندات ومراحل موافقة","ASP.NET Core","32,60","Drupal","16,32","ضبط الصلاحيات ومسار كل طلب","اختبارات حالات الموافقة","النماذج وإدارة المحتوى","التدفقات المتشعبة","كم مرحلة موافقة لكل طلب؟"],["أداة ذكاء اصطناعي","شات جي بي تي","ChatGPT","محادثات ومكتبة ملفات وربط نموذج جاهز","Python وFastAPI وpgvector","30,55","Open WebUI","12,25","تخصيص البحث وربط بيانات المؤسسة","متابعة جودة الإجابات وتكلفة الاستدلال","واجهة المحادثة","تدفقات الأدوات الخاصة","هل الإجابات تعتمد على ملفات الشركة؟"],["حملات تبرعات","تبرعات","GoFundMe","حملات وتبرعات وإيصالات","Laravel","25,45","WordPress + GiveWP","12,22","تخصيص تقارير الحملات","تسوية المدفوعات","نماذج التبرع","التقارير الخاصة","هل التبرع متكرر؟"],["تذاكر وفعاليات","تذاكر","Eventbrite","فعاليات وحجز وتحقق من التذاكر","Node.js وRedis","30,55","WordPress + Event Tickets","14,28","تخصيص السعة وإصدار التذاكر","إدارة الضغط عند فتح الحجز","بيع التذاكر","خرائط المقاعد الخاصة","هل فيه اختيار مقعد؟"],["منصة مالية","محفظة رقمية","Fintech","واجهة تجريبية وأرصدة محاكاة وتقارير","Java وSpring Boot","55,95","Django وPostgreSQL","40,75","فصل العمليات وسجل التدقيق","يتطلب الإطلاق المالي مراجعة مستقلة","لوحات الإدارة","اعتماد العمليات الحقيقية يحتاج مراجعة","هل المطلوب نموذج تجريبي أم تشغيل مالي حقيقي؟"],["منصة صوت وبودكاست","سبوتيفاي","Spotify","مكتبة صوت وتشغيل وقوائم","Node.js وFFmpeg","35,60","WordPress + Podcasting","14,30","قوائم شخصية وتتبع الاستماع","تكلفة تسليم الصوت","نشر الحلقات","التوصيات المخصصة","هل المحتوى باشتراك؟"],["لوحة بيانات وتحليلات","لوحة بيانات","dashboard","مصدر بيانات واحد وتقارير وفلاتر","Python وFastAPI","22,40","Metabase","8,18","تخصيص مؤشرات الأداء","صيانة الربط بمصادر البيانات","الرسوم والفلاتر","التخصيص البصري","كم مصدر بيانات هيتربط؟"],["تطبيق ويب متخصص","تطبيق ويب","web app","تسجيل دخول ومسار عمل واحد ولوحة إدارة","Node.js","25,50","Django Admin","14,30","حرية تصميم المسار الأساسي","تطوير الواجهة من البداية","إدارة البيانات","تجربة المستخدم المعقدة","إيه أهم عملية هيعملها المستخدم؟"]]
+const profiles=[["شبكة اجتماعية", "فيس ?بوك", "Facebook", "حسابات ومنشورات وتعليقات وإبلاغ عن المحتوى", "Node.js وRedis", "45,70", "PHP + MySQL", "20,35", "التحكم في خصوصية المنشورات وترتيب الخلاصة", "متابعة الإشراف والأداء مع نمو التفاعل", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل النسخة الأولى محتاجة رسائل فورية أو فيديو؟"], ["سوق متعدد البائعين", "امازون", "Amazon", "بائعون ومنتجات وعمولات وطلبات", "NestJS وRedis", "50,85", "WooCommerce", "24,42", "مرونة العمولات وتقسيم الطلبات", "اختبارات التسويات والمرتجعات", "WooCommerce", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل كل بائع يشحن بنفسه؟"], ["منصة تعليمية", "يوديمي", "Udemy", "دورات واختبارات ومتابعة تقدم", "Django", "32,55", "PHP + MySQL", "14,28", "تخصيص رحلة التعلم والتقييم", "بناء أدوات المدرس", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل فيه بث مباشر للمحاضرات؟"], ["منصة فيديو", "يوتيوب", "YouTube", "رفع فيديو ومكتبة وتشغيل وقنوات", "Node.js وFFmpeg وHLS", "55,90", "PHP + MySQL", "25,45", "التحكم في توصيات الفيديو والوصول", "تكلفة المعالجة والتخزين", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل الفيديو مسجل فقط ولا فيه بث مباشر؟"], ["خدمة اشتراكات SaaS", "ساس", "SaaS", "حسابات شركات وصلاحيات وخطط استخدام", "NestJS", "40,70", "PHP + MySQL", "25,45", "عزل بيانات الشركات وتخصيص الباقات", "تطوير الفوترة ومراقبة الاستخدام", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل الفوترة ثابتة أم حسب الاستخدام؟"], ["تطبيق توصيل ونقل", "اوبر", "Uber", "طلبات ومندوبون وخريطة وتتبع عبر الويب", "Node.js وPostGIS وWebSockets", "55,90", "PHP + MySQL", "40,65", "تخصيص التوزيع والتتبع المباشر", "تكلفة الخرائط واختبار التزامن", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل فيه تطبيقات موبايل مستقلة مع الويب؟"], ["منصة عمل حر", "خمسات", "Upwork", "مستقلون وعروض ومراحل تسليم", "Django", "45,75", "PHP + MySQL", "20,35", "مسارات التعاقد والنزاعات", "تعقيد الدفع المرحلي", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل الدفع يتم داخل المنصة؟"], ["بوابة وظائف", "وظائف", "Indeed", "سير ذاتية وإعلانات وتقديم وفرز", "Django", "28,50", "PHP + MySQL", "12,24", "تخصيص الفرز ومراحل التعيين", "إدارة صلاحيات ملفات المتقدمين", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل الشركات هتدير المتقدمين من حساباتها؟"], ["منصة حجوزات وإقامات", "اير بي ان بي", "Airbnb", "وحدات وتقويم وأسعار موسمية وحجز", "Node.js وPostGIS", "45,75", "PHP + MySQL", "20,38", "تسعير موسمي وتقويم لكل وحدة", "منع تعارض الحجوزات", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل مطلوب مزامنة تقويم خارجي؟"], ["إدارة أعمال CRM وERP", "ادارة العملاء", "ERP", "عملاء ومهام وصلاحيات وتقارير", "Django", "40,75", "PHP + MySQL", "18,40", "مطابقة دورة العمل الداخلية", "صيانة التقارير والصلاحيات", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "ما الأقسام المطلوبة في أول إصدار؟"], ["رسائل ومحادثات", "واتساب", "WhatsApp", "محادثات فورية ومجموعات وتنبيهات", "Node.js وWebSockets وRedis", "38,65", "PHP + MySQL", "18,35", "تخصيص الأدوار وتجربة المحادثة", "مزامنة الرسائل بين الأجهزة", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل تحتاج مكالمات صوت أو فيديو؟"], ["منتدى ومجتمع", "منتدى", "Reddit", "أقسام ونقاشات وتصويت وإشراف", "Django", "25,45", "PHP + MySQL", "10,22", "تخصيص الترتيب والتصويت", "بناء أدوات الإشراف", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "المحتوى عام ولا للأعضاء فقط؟"], ["بوابة خدمات وموافقات", "بوابة خدمات", "portal", "نماذج ومستندات ومراحل موافقة", "ASP.NET Core", "32,60", "PHP + MySQL", "16,32", "ضبط الصلاحيات ومسار كل طلب", "اختبارات حالات الموافقة", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "كم مرحلة موافقة لكل طلب؟"], ["أداة ذكاء اصطناعي", "شات جي بي تي", "ChatGPT", "محادثات ومكتبة ملفات وربط نموذج جاهز", "Python وFastAPI وpgvector", "30,55", "PHP + MySQL", "12,25", "تخصيص البحث وربط بيانات المؤسسة", "متابعة جودة الإجابات وتكلفة الاستدلال", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل الإجابات تعتمد على ملفات الشركة؟"], ["حملات تبرعات", "تبرعات", "GoFundMe", "حملات وتبرعات وإيصالات", "Laravel", "25,45", "PHP + MySQL", "12,22", "تخصيص تقارير الحملات", "تسوية المدفوعات", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل التبرع متكرر؟"], ["تذاكر وفعاليات", "تذاكر", "Eventbrite", "فعاليات وحجز وتحقق من التذاكر", "Node.js وRedis", "30,55", "PHP + MySQL", "14,28", "تخصيص السعة وإصدار التذاكر", "إدارة الضغط عند فتح الحجز", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل فيه اختيار مقعد؟"], ["منصة مالية", "محفظة رقمية", "Fintech", "واجهة تجريبية وأرصدة محاكاة وتقارير", "Java وSpring Boot", "55,95", "PHP + MySQL", "40,75", "فصل العمليات وسجل التدقيق", "يتطلب الإطلاق المالي مراجعة مستقلة", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل المطلوب نموذج تجريبي أم تشغيل مالي حقيقي؟"], ["منصة صوت وبودكاست", "سبوتيفاي", "Spotify", "مكتبة صوت وتشغيل وقوائم", "Node.js وFFmpeg", "35,60", "PHP + MySQL", "14,30", "قوائم شخصية وتتبع الاستماع", "تكلفة تسليم الصوت", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "هل المحتوى باشتراك؟"], ["لوحة بيانات وتحليلات", "لوحة بيانات", "dashboard", "مصدر بيانات واحد وتقارير وفلاتر", "Python وFastAPI", "22,40", "PHP + MySQL", "8,18", "تخصيص مؤشرات الأداء", "صيانة الربط بمصادر البيانات", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "كم مصدر بيانات هيتربط؟"], ["تطبيق ويب متخصص", "تطبيق ويب", "web app", "تسجيل دخول ومسار عمل واحد ولوحة إدارة", "Node.js", "25,50", "PHP + MySQL", "14,30", "حرية تصميم المسار الأساسي", "تطوير الواجهة من البداية", "PHP + MySQL", "تحتاج الوظائف المخصصة إلى تطوير واختبار", "إيه أهم عملية هيعملها المستخدم؟"]]
 const specialist=[
 /فيس\s*بوك|فيسبوك|facebook|انست[اجغ]|instagram|تويتر|twitter|linkedin|لينكد|شبك[ةه] اجتماعي|تواصل اجتماعي|سوشيال ميديا|social network/,
 /امازون|amazon|نون ماركت|ebay|etsy|متعدد البائع|ماركت بليس|marketplace|بائعين|تجار متعدد/,
@@ -222,6 +222,17 @@ const pros=[
  ['تسجيل الطلب من صفحة المنتج','مرونة أقل للكتالوجات الكبيرة'],
  ['حرية إعادة ترتيب تجربة الاستخدام','اختبار الصفحات المتأثرة'],
  ['معالجة أسباب البطء بالقياس','النتيجة تعتمد على الاستضافة والكود الحالي']]
+const sales={"0":["صفحات الهبوط","Custom Code","WordPress","JavaScript • HTML + CSS • من غير قاعدة بيانات","PHP + JavaScript • WordPress • MySQL",[["٣ إلى ٥ أقسام ونموذج تواصل",2,4,2,3,1,5],["٦ إلى ٩ أقسام وتتبع الإعلان",4,6,3,5,1,9],["١٠ إلى ١٥ قسمًا وربط ببيانات العملاء",7,10,5,8,1,15]]],"1":["المواقع التعريفية","Custom Code","WordPress","TypeScript • Next.js • حسب الحاجة (PostgreSQL)","PHP + JavaScript • WordPress • MySQL",[["١ إلى ٥ صفحات ثابتة",4,12,4,7,5,0],["٦ إلى ١٥ صفحة ومعرض أعمال",12,20,8,15,15,0],["١٦ إلى ٣٠ صفحة ولوحة إدارة",21,35,16,30,30,0]]],"31":["مواقع المحتوى والنشر","Custom Code","WordPress","TypeScript • Next.js • PostgreSQL","PHP + JavaScript • WordPress • MySQL",[["٣ إلى ٥ صفحات ومدونة بسيطة",4,12,4,7,5,0],["٦ إلى ١٥ صفحة وأقسام وبحث",12,20,8,15,15,0],["١٦ إلى ٣٠ صفحة وصلاحيات للمحررين",21,35,16,30,30,0]]],"6":["المتاجر الإلكترونية","Salla","Shopify","JavaScript • Salla + Twig • تديرها سلة","JavaScript • Shopify + Liquid • تديرها شوبيفاي",[["٣ إلى ٥ صفحات وحتى ٢٠ منتجًا",5,10,5,10,5,20],["٦ إلى ١٠ صفحات و٢١ إلى ١٠٠ منتج",10,16,10,20,10,100],["١١ إلى ٢٠ صفحة و١٠١ إلى ٥٠٠ منتج",17,30,20,35,20,500]]],"4":["مواقع الحجز والخدمات","Custom Code","WordPress + حجز","PHP + JavaScript • Laravel • MySQL","PHP + JavaScript • WordPress + إضافة حجز • MySQL",[["٥ إلى ٨ شاشات وفرع واحد",15,25,8,15,8,1],["٩ إلى ١٨ شاشة وفرعان إلى ٥ فروع",30,45,16,28,18,5],["١٩ إلى ٣٥ شاشة و٦ إلى ١٥ فرعًا",45,75,30,50,35,15]]],"13":["المنصات الإلكترونية","Custom Code","WordPress","TypeScript • Next.js + Node.js • PostgreSQL","PHP + JavaScript • WordPress + إضافة تعليمية • MySQL",[["حتى ١٢ شاشة",32,55,14,28,12,0],["١٣ إلى ٢٥ شاشة",52,88,23,45,25,0],["٢٦ إلى ٥٠ شاشة",77,132,34,68,50,0]]],"20":["الأنظمة الإدارية","Custom Code","PHP + MySQL","TypeScript • React + Node.js • PostgreSQL","PHP + JavaScript • HTML + CSS • MySQL",[["حتى ١٢ شاشة",40,75,18,40,12,0],["١٣ إلى ٢٥ شاشة",64,120,29,64,25,0],["٢٦ إلى ٥٠ شاشة",96,180,44,96,50,0]]],"30":["البرمجيات المخصصة","Custom Code","PHP + MySQL","Python + TypeScript • FastAPI + React • PostgreSQL","PHP + JavaScript • HTML + CSS • MySQL",[["حتى ١٢ شاشة",25,50,14,30,12,0],["١٣ إلى ٢٥ شاشة",40,80,23,48,25,0],["٢٦ إلى ٥٠ شاشة",60,120,34,72,50,0]]]}
+function installSales(){
+ for(const [key,[title,name,alt,tech,other,rows]] of Object.entries(sales)){
+ const i=+key
+ guide[i]=[title,guide[i]?.[1]||'الصفحات',rows.map(([scope,l,h,,,pages,items],j)=>[(j&&i!==0?rows[j-1][5]+1:1)+'–'+pages,scope,tech,l,h,pages,items])]
+ platforms[i]=name
+ alternatives[i]=i===6?7:2
+ }
+ prompts[31]='مين هيضيف المقالات ويراجعها؟'
+ reasons[31]='تصميم مخصص لصفحات المقالات وأقسام النشر.'
+}
 function setupProfiles(){
  if(guide.length>11)return
  profiles.forEach(([name,,,scope,stack,range,,altRange,benefit,,,,question])=>{
@@ -231,28 +242,22 @@ function setupProfiles(){
  })
 }
 function compareOptions(i,j,pages,items,tech,low,high){
- const plan=i===30?ai.plan:null
- const p=plan?null:profiles[i-11]
+ const rule=sales[i]
+ const p=profiles[i-11]
  let name=platforms[i],alt=ai.type===i&&ai.alt!==undefined?ai.alt:alternatives[i]
  let second=platforms[alt],otherTech,otherRange,why=reasons[i],benefits=pros[i],otherPros=pros[alt],custom=false
- if(plan){
- const range=option=>{
- const [ui,core,test]=option.days
- const factor=[1,1.6,2.4][j]
- const base=ui*factor+core+test*(1+factor)/2
- return [Math.ceil(base*0.85),Math.ceil(base*1.25)]
- }
- const a=plan.primary,b=plan.alternative
- name=a.name;second=b.name;tech=a.tech;otherTech=b.tech
- ;[low,high]=range(a)
- otherRange=range(b)
- benefits=[a.pro,a.con];otherPros=[b.pro,b.con]
- why=plan.why;custom=true
+ if(rule){
+ const row=rule[5][j]
+ ;[,name,second,tech,otherTech]=rule
+ low=row[1];high=row[2];otherRange=row.slice(3,5)
+ const managed=i===6,php=i===20||i===30
+ benefits=managed?['إعداد متجر للسوق السعودي','التخصيص حسب الباقة']:['مرونة في تصميم الوظائف','تطوير وصيانة الكود مسؤولية الفريق']
+ otherPros=managed?['مناسب للتوسع الدولي','تكلفة التطبيقات الإضافية']:php?['تنفيذ مبسط للمهام المعتادة','التكاملات المتقدمة تحتاج تطويرًا إضافيًا']:['لوحة جاهزة لإدارة المحتوى','التخصيص مرتبط بإمكانات الإضافات']
+ why=managed?'سلة للمتجر السعودي، وشوبيفاي للتوسع الدولي.':php?'الاختيار الأول يتيح فصل الواجهة عن خدمات النظام. البديل مناسب للعمليات البسيطة.':'البرمجة الخاصة لتخصيص تجربة المستخدم، وووردبريس لو الوظائف الجاهزة كافية.'
  }else if(p){
  name='Custom Code • '+p[0]
  second=p[6]
- const altStacks=['PHP وMySQL','PHP وMySQL','PHP وPostgreSQL','Node.js وPostgreSQL وFFmpeg','PHP وMySQL','PHP وPostgreSQL وPostGIS','PHP وMySQL','PHP وMySQL','PHP وMySQL','Python وMariaDB','Matrix وPostgreSQL','Ruby وPostgreSQL وRedis','PHP وPostgreSQL','Python وPostgreSQL','PHP وMySQL','PHP وMySQL','Python وPostgreSQL','PHP وMySQL','Java وPostgreSQL','Python وPostgreSQL']
- otherTech=altStacks[i-11]
+ otherTech=i===12?'WordPress • WooCommerce • PHP • MySQL':'PHP • JavaScript • MySQL'
  const multiplier=[1,1.6,2.4][j]
  otherRange=p[7].split(',').map(n=>Math.ceil(n*multiplier))
  benefits=[p[8],p[9]];otherPros=['تجهيز أسرع عبر '+p[10],p[11]]
@@ -281,7 +286,7 @@ function compareOptions(i,j,pages,items,tech,low,high){
  why=(ai.type===i&&ai.reason||reasons[i])+' أما '+second+' فيناسبك لو الأولوية هي '+otherPros[0]+'.'
  }
  let added=[]
- if(p){
+ if(p||i===31){
  for(const [,label,min,max,tool] of extras.filter(x=>(ai.features||[]).includes(x[1]))){
  added.push(label);low+=min;high+=max
  otherRange=otherRange.map((v,k)=>v+(k?max:min))
@@ -301,7 +306,7 @@ function compareOptions(i,j,pages,items,tech,low,high){
  }
  card(name,tech,low,high,benefits,'الاختيار الأول')
  card(second,otherTech,...otherRange,otherPros,'الاختيار البديل')
- const scope=plan?plan.scope:p?'نسخة أولى للويب • '+p[3]+(added.length?' + '+added.join('، '):'')+' • بيئة Linux وDocker وGit مع خادم تطبيقات وقاعدة بيانات.':''
+ const scope=rule?(i===30&&ai.customScope?ai.customScope+' • تقدير مبدئي للأداة الأساسية فقط':rule[5][j][0])+(added.length?' + '+added.join('، '):''):p?'نسخة أولى للويب • '+p[3]+(added.length?' + '+added.join('، '):'')+' • بيئة Linux وDocker وGit مع خادم تطبيقات وقاعدة بيانات.':''
  $('basis').textContent=[scope,why,custom?'التقديرات الإضافية اجتهادية لفريق تنفيذ واحد وتحتاج مراجعة النطاق.':''].filter(Boolean).join('\n')
  colorize('basis')
  return {low,high,tech,why,second,scope,otherRange,summary:lines.join('\n')+'\n'+$('basis').textContent}
@@ -326,7 +331,7 @@ function branded(text){
  return String(text).replace(/Supabase و|Cloudflare |Workers AI|Firebase/gi,'').replace(/Cloudflare|Supabase/gi,'النظام')
 }
 function highlight(node,text){
- const pattern=/(BuddyPress|Docker|Linux|Redis|WebSockets|Django|FastAPI|FFmpeg|Laravel|Moodle|NestJS|WebRTC|PostGIS|PostgreSQL|MariaDB|MySQL|SQLite|WordPress|Shopify|Salla|Easy Orders|WooCommerce|Custom Code|Next\.js|React|Node\.js|JavaScript|TypeScript|Python|HTML|CSS|PHP|Liquid|REST API|WebP|CDN|CRM|سلة|ووردبريس|شوبيفاي)/gi
+ const pattern=/(Docker|Linux|Redis|WebSockets|Django|FastAPI|FFmpeg|Laravel|NestJS|WebRTC|PostGIS|PostgreSQL|MariaDB|MySQL|SQLite|WordPress|Shopify|Salla|Easy Orders|WooCommerce|Custom Code|Next\.js|React|Node\.js|JavaScript|TypeScript|Python|HTML|CSS|PHP|Liquid|REST API|WebP|CDN|CRM|سلة|ووردبريس|شوبيفاي)/gi
  node.replaceChildren()
  for(const [index,value] of branded(text).split(pattern).entries()){
  if(index%2===0){node.append(document.createTextNode(value));continue}
@@ -526,13 +531,27 @@ $('analyze').onclick=async()=>{
  const prior=normalize(turns.map(t=>t.text).join(' '))
  const questionOnly=prev!==''&&/^(ليه|لماذا|قارن|ايه الفرق|ما الفرق|اشمعنى)/.test(text)
  if(questionOnly)type=Number(prev)
- const extended=questionOnly?type:fresh?.plan||numeric&&ai.plan?30:extendedType(text,prev===''?-1:Number(prev),type)
+ const extended=questionOnly||numeric?type:fresh?.plan||numeric&&ai.plan?30:extendedType(text,prev===''?-1:Number(prev),type)
  const oldFeatures=ai.features||[]
- const pick=questionOnly||extended>=11?{type:extended}:numeric&&![5,6,7,8].includes(Number(prev))?{type}:recommend(text,prev===''?-1:Number(prev),type,prior,counts)
+ const pick=questionOnly||numeric||extended>=11?{type:extended}:numeric&&![5,6,7,8].includes(Number(prev))?{type}:recommend(text,prev===''?-1:Number(prev),type,prior,counts)
  type=pick.type
+ if(!questionOnly&&!numeric){
+ if(prev!==''&&/^(?:خليها? |حجم |المشروع )?(?:صغير|متوسط|كبير)[ةه]?$/.test(text))type=Number(prev)
+ else
+ if(/صفح(?:ه|ات) (?:ال)?هبوط|landing page/.test(text.replace(/ة/g,"ه")))type=0
+ else if(/مجله|مدونه|مواقع المحتوى|موقع (?:ال)?(اخبار|محتوي|محتوى|نشر)|مقالات/.test(text.replace(/ة/g,"ه")))type=31
+ else if(/منصه تعليمي|منصه كورسات/.test(text.replace(/ة/g,"ه")))type=13
+ else if(/الانظمه الاداريه|نظام اداري|اداره (عملاء|مخازن|موظفين)|crm|erp/.test(text.replace(/ة/g,"ه")))type=20
+ else if(/اداه داخلي|برمجيات (?:ال)?مخصص|اداه مخصص|برمجيه مخصص/.test(text.replace(/ة/g,"ه")))type=30
+ else if(/مواقع الحجز|حجز مواعيد|موقع حجز|نظام حجز/.test(text.replace(/ة/g,"ه"))&&!/بدون حجز/.test(text.replace(/ة/g,"ه")))type=4
+ else if(/متجر/.test(text.replace(/ة/g,"ه"))&&/سعود|الرياض/.test(text.replace(/ة/g,"ه"))&&!/شوبيفاي|shopify|متعدد البائعين/.test(text.replace(/ة/g,"ه")))type=6
+ else if(/المواقع التعريفيه|موقع تعريفي|موقع شركه/.test(text.replace(/ة/g,"ه")))type=1
+ else if(prev==='31'&&type===1&&!/تعريفي/.test(text.replace(/ة/g,"ه")))type=31
+ }
  const changed=String(type)!==prev
  if(!numeric&&!questionOnly)ai=fresh.type===type?fresh:{type,provider:fresh.provider,error:fresh.error,tentative:true,question:/^عياد[ةه]$/.test(text)?'عرض الخدمات بس ولا حجز فوري؟':/^مطعم$/.test(text)?'عرض المنيو بس ولا توصيل أو حجز طاولات؟':''}
- if(pick.reason)ai={...ai,type,reason:pick.reason,alt:pick.alt,askMarket:pick.askMarket,question:pick.question}
+ if(type===30&&ai.plan){ai.customScope=ai.plan.scope;delete ai.plan}
+ if(pick.reason&&pick.type===type)ai={...ai,type,reason:pick.reason,alt:pick.alt,askMarket:pick.askMarket,question:pick.question}
  if(type===1&&/مجل|مدون|مقالات|اخبار/.test(prior+' '+text))ai={...ai,type,reason:'تصميم أقسام المجلة وصفحات المقالات والبحث حسب احتياج فريق التحرير.',question:'كام صفحة أو شاشة مختلفة محتاجين؟'}
  if(type===1&&/عياد|مطعم/.test(text))ai.question=/مطعم/.test(text)?'عرض المنيو بس ولا توصيل أو حجز طاولات؟':'عرض الخدمات بس ولا حجز فوري؟'
  if(type>=11){
@@ -544,6 +563,12 @@ $('analyze').onclick=async()=>{
  $('pages').value=type===0?1:counts.pages||$('pages').value||(type>=11?'':positive(ai.pages))
  $('items').value=group?(counts[group]||(oldFamily===group?$('items').value:'')||positive(ai.items)):''
  if(changed||Object.values(counts).some(Boolean))$('size').value=''
+ const level=text.match(/(?:^|\s)(صغير|متوسط|كبير)ه?(?=$|\s|،)/)
+ if(level&&!questionOnly){
+ $('size').value=String(sizes.indexOf(level[1]))
+ if(!counts.pages&&type!==0)$('pages').value=''
+ if(!counts[group])$('items').value=''
+ }
  $('mode').textContent=numeric?'تحديث الأرقام من دليل الشركة':ai.provider?'تحليل ذكي':'تحليل محلي من دليل الشركة '+(ai.error||'')
  $('fields').hidden=false
  calculate()
@@ -554,7 +579,7 @@ $('analyze').onclick=async()=>{
  else if(type>=11&&turns.length===0&&!counts.pages&&!ai.features.length){ask=prompts[type];pending=''}
  const old=turns.at(-1)
  const estimate=$('output').hidden?'':($('pages').value&&($('count').hidden||$('items').value)?'':'مبدئيًا ')+$('days').textContent
- const summary=type===''?'':$('platform').textContent+(ai.plan?' • '+ai.plan.primary.name:'')
+ const summary=type===''?'':$('platform').textContent
  const change=ai.plan?ai.plan.scope:type>=11?(ai.features||[]).filter(f=>!oldFeatures.includes(f)).map(f=>'إضافة '+f).concat(oldFeatures.filter(f=>!ai.features.includes(f)).map(f=>'حذف '+f)).join('، '):''
  const repeat=turns.some(t=>t.ask===ask)
  if(repeat||!ask.endsWith('؟'))ask=''
@@ -590,7 +615,7 @@ function calculate(){
  return
  }
  const i=+value,[baseName,field,rows]=guide[i],hasCount=rows[2][6]>0
- const name=i===30&&ai.plan?ai.plan.title:baseName
+ const name=baseName
  const unit=i===4?'الفروع':field
  const selected=ai.type===i
  $('certainty').textContent=selected&&!ai.tentative?'المنصة المقترحة':'ترشيح مبدئي'
@@ -617,7 +642,7 @@ function calculate(){
  const provisional=manual===''&&(!pages||(hasCount&&!items))
  const j=manual===''?index:+manual,key=i+'-'+j
  const [pageRange,baseScope,baseTech,min,max]=rows[j]
- const scope=ai.plan?.scope||baseScope
+ const scope=i===30&&ai.customScope?ai.customScope:baseScope
  const comparison=compareOptions(i,j,pages||rows[j][5],items,baseTech,...(times[key]||[min,max]))
  const {low,high,tech}=comparison
  $('choice').textContent='البديل • '+comparison.second+' · '+comparison.otherRange.join(' إلى ')+' يوم عمل'
@@ -636,10 +661,11 @@ function calculate(){
  $('source').textContent=provisional?'تقدير مبدئي حسب النطاق المفترض أدناه، يتغير بتحديد الأعداد':i>=11?'تقدير أولي للنطاق المقترح خارج دليل الشركة':times[key]?'تقدير حسب تعديل الإدارة':'تقدير حسب دليل NasharHub'
  $('answer').textContent=['الصفحات: '+(pages||pageRange)+' • '+(i>=11?'النطاق: '+scope:unit+': '+(items||scope)),'توزيع أيام الاختيار الأول',breakdown,'التقدير لمحتوى جاهز ولغة واحدة.'].join('\n')
  colorize('title','answer')
+ if(sales[i]&&!provisional)$('source').textContent='دليل المبيعات • المدة تشمل الإضافات المحددة'
  report=['NasharHub',...['title','days','answer','source'].map(id=>$(id).textContent)].join('\n')
  report+='\n'+comparison.summary
  $('share').href='https://wa.me/?text='+encodeURIComponent(report)
- if([0,1,3,4].includes(i))$('platform').textContent=guide[i][0]
+ if(sales[i]){$('platform').textContent=sales[i][1];$('why').textContent=comparison.why;$('source').textContent=provisional?'تقدير مبدئي من دليل المبيعات':'دليل المبيعات • المدة تشمل الإضافات المحددة'}else if([0,1,3,4].includes(i))$('platform').textContent=guide[i][0]
  colorize('platform')
  $('output').hidden=false
 }
