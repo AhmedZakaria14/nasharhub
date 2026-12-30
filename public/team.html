@@ -10,7 +10,7 @@ main{width:min(990px,94%);margin:auto;padding-bottom:55px}header,nav,.row{displa
 input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px;border:1px solid #c7d8e9;color:inherit;background:white;max-width:100%}input,textarea,select{width:100%;margin:5px 0 12px}textarea{resize:vertical;min-height:115px;font-size:18px}button,a,summary{cursor:pointer;font-weight:500;text-decoration:none}button:hover,a:hover{background:#e5f2ff}button.primary{color:white;background:#1164bc;border-color:#1164bc}button:disabled{opacity:.55}label{display:block;flex:1;min-width:110px}form{max-width:445px;margin:8vh auto 0}form button{width:100%;margin:6px 0}#output{border-top:4px solid #196cc2}#days{font-weight:bold;font-size:32px;color:#075bb1}#status{color:#934511;text-align:center}#list button{display:block;width:100%;text-align:right;margin-top:8px}summary{color:#14589b}#answer{line-height:1.95;margin:14px 0}small{display:block} [hidden]{display:none!important}
 @media(max-width:600px){.row>*{flex:auto}.row label{width:44%}nav button{font-size:14px;padding:8px}header{padding:13px 0}input,select{padding:10px 6px}}
 @media print{body{background:white}main>*:not(header,#desk),#desk>*:not(#output),nav,.row{display:none}section{box-shadow:none}}
-#thread{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}#thread p{width:fit-content;max-width:91%;border-radius:16px;padding:11px 16px;margin:0;overflow-wrap:anywhere;flex:none}.mine{background:#115daf;color:white;align-self:flex-start;border-bottom-right-radius:3px!important}.reply{background:#eef4fb;align-self:flex-end;border-bottom-left-radius:3px!important}#brief{min-height:78px;margin:14px 0 6px}#thread:empty{display:none}#thread:not(:empty){padding-bottom:6px}#analyze{min-width:105px}.chatHead{justify-content:space-between}.chatHead h1{font-size:26px}#fresh{font-size:14px}#clarify,#question{display:none}#quota{background:linear-gradient(115deg,#f4faff,#fff);padding:18px 22px}#forecast{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}#forecast div{flex:1 1 190px;background:#e6f6f1;padding:10px 14px;border-radius:12px;color:#105947}#forecast div+div{background:#eeeafd;color:#513991}#forecast strong{display:block;font-size:19px}mark{border-radius:6px;padding:1px 5px;font-weight:600;box-shadow:inset 0 -2px #0000000c;box-decoration-break:clone;-webkit-box-decoration-break:clone}mark.stack{color:#194b9a;background:#dceaff}mark.lang{color:#64359a;background:#f0e3ff}mark.db{color:#065c49;background:#cdf6e6}mark.platform{color:#863d08;background:#ffebc8}#saved{color:#326153;margin-top:6px}#why,#answer,.reply{line-height:2}#choice{margin-top:8px}#thread p{line-height:2}</style>
+#thread{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}#thread p{width:fit-content;max-width:91%;border-radius:16px;padding:11px 16px;margin:0;overflow-wrap:anywhere;flex:none}.mine{background:#115daf;color:white;align-self:flex-start;border-bottom-right-radius:3px!important}.reply{background:#eef4fb;align-self:flex-end;border-bottom-left-radius:3px!important}#brief{min-height:78px;margin:14px 0 6px}#thread:empty{display:none}#thread:not(:empty){padding-bottom:6px}#analyze{min-width:105px}.chatHead{justify-content:space-between}.chatHead h1{font-size:26px}#fresh{font-size:14px}#clarify,#question{display:none}#quota{background:linear-gradient(115deg,#f4faff,#fff);padding:18px 22px}#forecast{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}#forecast div{flex:1 1 190px;background:#e6f6f1;padding:10px 14px;border-radius:12px;color:#105947}#forecast div+div{background:#eeeafd;color:#513991}#forecast strong{display:block;font-size:19px}mark{border-radius:6px;padding:1px 5px;font-weight:600;box-shadow:inset 0 -2px #0000000c;box-decoration-break:clone;-webkit-box-decoration-break:clone}mark.stack{color:#194b9a;background:#dceaff}mark.lang{color:#64359a;background:#f0e3ff}mark.db{color:#065c49;background:#cdf6e6}mark.platform{color:#863d08;background:#ffebc8}#saved{color:#326153;margin-top:6px}#why,#answer,.reply{line-height:2}#choice{margin-top:8px}#thread p{line-height:2}#options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}#options article{background:#edf5ff;border:1px solid #ccddf4;padding:17px;border-radius:16px;overflow-wrap:anywhere}#options article+article{background:#f7f4ff;border-color:#ded6f5}#options h3{margin:8px 0}#options b{color:#195d9b;font-size:19px}#options p{margin:9px 0}#basis{border-inline-start:3px solid #268471;padding-inline-start:14px}#options article{break-inside:avoid}@media(max-width:650px){#options{grid-template-columns:1fr}}#output:not([hidden]) #days{font-size:21px}</style>
 <main>
 <header><b dir="ltr">Nashar<span>Hub</span></b><nav hidden id="nav"><button id="archive">محادثاتي</button><button id="settings" hidden>الإدارة</button><button id="logout">خروج</button></nav></header>
 <p id="status" role="status"></p>
@@ -36,7 +36,7 @@ input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px
 <label>نوع المشروع<select id="kind"></select></label>
 <div class="row"><label>عدد الصفحات<input id="pages" type="number" min="1" inputmode="numeric"></label><label id="count"><span id="unit"></span><input id="items" type="number" min="1" inputmode="numeric"></label><label>الحجم<select id="size"><option value="">تلقائي</option><option value="0">صغير</option><option value="1">متوسط</option><option value="2">كبير</option></select></label></div>
 <p id="question"></p></section>
-<section id="output" hidden aria-live="polite"><small id="source"></small><h2 id="title"></h2><div id="days"></div><p id="answer"></p>
+<section id="output" hidden aria-live="polite"><small id="source"></small><h2 id="title"></h2><div id="days"></div><div id="options"></div><p id="basis"></p><p id="answer"></p>
 <div class="row"><button class="primary" id="remember">حفظ التقدير</button><button id="copy">نسخ</button><a id="share" target="_blank" rel="noopener">واتساب</a><button id="pdf">طباعة / PDF</button></div></section>
 </div>
 </main>
@@ -123,7 +123,7 @@ async function openDesk(user){
  notice('جاري التحقق من عضوية الفريق…')
  const data=await api('open')
  if(user!==session?.user)return
- guide=data.guide;times=data.times
+ guide=data.guide;times=data.times;setupProfiles()
  historyKey='estimates:'+user.id
  records=[];versions.clear();renderHistory()
 
@@ -168,6 +168,131 @@ $('save').onclick=async()=>{
  notice('تم حفظ الصلاحيات والمدد.')
  }catch(e){notice(e.message)}
 }
+const profiles=[["شبكة اجتماعية","فيس ?بوك","Facebook","حسابات ومنشورات وتعليقات وإبلاغ عن المحتوى","Node.js وRedis","45,70","WordPress + BuddyPress","20,35","التحكم في خصوصية المنشورات وترتيب الخلاصة","متابعة الإشراف والأداء مع نمو التفاعل","المجموعات والملفات الشخصية","تخصيص الخلاصة والخصوصية محدود","هل النسخة الأولى محتاجة رسائل فورية أو فيديو؟"],["سوق متعدد البائعين","امازون","Amazon","بائعون ومنتجات وعمولات وطلبات","NestJS وRedis","50,85","WooCommerce + Dokan","24,42","مرونة العمولات وتقسيم الطلبات","اختبارات التسويات والمرتجعات","واجهات البائعين","قواعد العمولات المركبة","هل كل بائع يشحن بنفسه؟"],["منصة تعليمية","يوديمي","Udemy","دورات واختبارات ومتابعة تقدم","Django","32,55","Moodle","14,28","تخصيص رحلة التعلم والتقييم","بناء أدوات المدرس","الاختبارات وبنوك الأسئلة","تخصيص واجهة الطالب","هل فيه بث مباشر للمحاضرات؟"],["منصة فيديو","يوتيوب","YouTube","رفع فيديو ومكتبة وتشغيل وقنوات","Node.js وFFmpeg وHLS","55,90","PeerTube","25,45","التحكم في توصيات الفيديو والوصول","تكلفة المعالجة والتخزين","الترميز والقنوات","تخصيص التوصيات","هل الفيديو مسجل فقط ولا فيه بث مباشر؟"],["خدمة اشتراكات SaaS","ساس","SaaS","حسابات شركات وصلاحيات وخطط استخدام","NestJS","40,70","Laravel + Cashier","25,45","عزل بيانات الشركات وتخصيص الباقات","تطوير الفوترة ومراقبة الاستخدام","دورات الفوترة","قياس الاستهلاك المركب","هل الفوترة ثابتة أم حسب الاستخدام؟"],["تطبيق توصيل ونقل","اوبر","Uber","طلبات ومندوبون وخريطة وتتبع عبر الويب","Node.js وPostGIS وWebSockets","55,90","Laravel + PostGIS","40,65","تخصيص التوزيع والتتبع المباشر","تكلفة الخرائط واختبار التزامن","إدارة الطلبات","التتبع عالي التردد","هل فيه تطبيقات موبايل مستقلة مع الويب؟"],["منصة عمل حر","خمسات","Upwork","مستقلون وعروض ومراحل تسليم","Django","45,75","WordPress + HivePress","20,35","مسارات التعاقد والنزاعات","تعقيد الدفع المرحلي","ملفات مقدمي الخدمة","مراحل التعاقد الخاصة","هل الدفع يتم داخل المنصة؟"],["بوابة وظائف","وظائف","Indeed","سير ذاتية وإعلانات وتقديم وفرز","Django","28,50","WordPress + WP Job Manager","12,24","تخصيص الفرز ومراحل التعيين","إدارة صلاحيات ملفات المتقدمين","نشر الوظائف","الفرز المعقد","هل الشركات هتدير المتقدمين من حساباتها؟"],["منصة حجوزات وإقامات","اير بي ان بي","Airbnb","وحدات وتقويم وأسعار موسمية وحجز","Node.js وPostGIS","45,75","WordPress + WooCommerce Bookings","20,38","تسعير موسمي وتقويم لكل وحدة","منع تعارض الحجوزات","تقويم الحجوزات","الربط بقنوات بيع متعددة","هل مطلوب مزامنة تقويم خارجي؟"],["إدارة أعمال CRM وERP","ادارة العملاء","ERP","عملاء ومهام وصلاحيات وتقارير","Django","40,75","ERPNext","18,40","مطابقة دورة العمل الداخلية","صيانة التقارير والصلاحيات","وحدات الأعمال الجاهزة","تغيير دورة عمل الوحدة","ما الأقسام المطلوبة في أول إصدار؟"],["رسائل ومحادثات","واتساب","WhatsApp","محادثات فورية ومجموعات وتنبيهات","Node.js وWebSockets وRedis","38,65","Matrix + Element","18,35","تخصيص الأدوار وتجربة المحادثة","مزامنة الرسائل بين الأجهزة","المحادثات والمجموعات","تخصيص الواجهة","هل تحتاج مكالمات صوت أو فيديو؟"],["منتدى ومجتمع","منتدى","Reddit","أقسام ونقاشات وتصويت وإشراف","Django","25,45","Discourse","10,22","تخصيص الترتيب والتصويت","بناء أدوات الإشراف","البلاغات والإشراف","آلية ترتيب مخصصة","المحتوى عام ولا للأعضاء فقط؟"],["بوابة خدمات وموافقات","بوابة خدمات","portal","نماذج ومستندات ومراحل موافقة","ASP.NET Core","32,60","Drupal","16,32","ضبط الصلاحيات ومسار كل طلب","اختبارات حالات الموافقة","النماذج وإدارة المحتوى","التدفقات المتشعبة","كم مرحلة موافقة لكل طلب؟"],["أداة ذكاء اصطناعي","شات جي بي تي","ChatGPT","محادثات ومكتبة ملفات وربط نموذج جاهز","Python وFastAPI وpgvector","30,55","Open WebUI","12,25","تخصيص البحث وربط بيانات المؤسسة","متابعة جودة الإجابات وتكلفة الاستدلال","واجهة المحادثة","تدفقات الأدوات الخاصة","هل الإجابات تعتمد على ملفات الشركة؟"],["حملات تبرعات","تبرعات","GoFundMe","حملات وتبرعات وإيصالات","Laravel","25,45","WordPress + GiveWP","12,22","تخصيص تقارير الحملات","تسوية المدفوعات","نماذج التبرع","التقارير الخاصة","هل التبرع متكرر؟"],["تذاكر وفعاليات","تذاكر","Eventbrite","فعاليات وحجز وتحقق من التذاكر","Node.js وRedis","30,55","WordPress + Event Tickets","14,28","تخصيص السعة وإصدار التذاكر","إدارة الضغط عند فتح الحجز","بيع التذاكر","خرائط المقاعد الخاصة","هل فيه اختيار مقعد؟"],["منصة مالية","محفظة رقمية","Fintech","واجهة تجريبية وأرصدة محاكاة وتقارير","Java وSpring Boot","55,95","Django وPostgreSQL","40,75","فصل العمليات وسجل التدقيق","يتطلب الإطلاق المالي مراجعة مستقلة","لوحات الإدارة","اعتماد العمليات الحقيقية يحتاج مراجعة","هل المطلوب نموذج تجريبي أم تشغيل مالي حقيقي؟"],["منصة صوت وبودكاست","سبوتيفاي","Spotify","مكتبة صوت وتشغيل وقوائم","Node.js وFFmpeg","35,60","WordPress + Podcasting","14,30","قوائم شخصية وتتبع الاستماع","تكلفة تسليم الصوت","نشر الحلقات","التوصيات المخصصة","هل المحتوى باشتراك؟"],["لوحة بيانات وتحليلات","لوحة بيانات","dashboard","مصدر بيانات واحد وتقارير وفلاتر","Python وFastAPI","22,40","Metabase","8,18","تخصيص مؤشرات الأداء","صيانة الربط بمصادر البيانات","الرسوم والفلاتر","التخصيص البصري","كم مصدر بيانات هيتربط؟"],["تطبيق ويب متخصص","تطبيق ويب","web app","تسجيل دخول ومسار عمل واحد ولوحة إدارة","Node.js","25,50","Django Admin","14,30","حرية تصميم المسار الأساسي","تطوير الواجهة من البداية","إدارة البيانات","تجربة المستخدم المعقدة","إيه أهم عملية هيعملها المستخدم؟"]]
+const specialist=[
+/فيس\s*بوك|فيسبوك|facebook|انست[اجغ]|instagram|تويتر|twitter|linkedin|لينكد|شبك[ةه] اجتماعي|تواصل اجتماعي|سوشيال ميديا|social network/,
+/امازون|amazon|نون ماركت|ebay|etsy|متعدد البائع|ماركت بليس|marketplace|بائعين|تجار متعدد/,
+/يوديمي|udemy|coursera|كورسيرا|منص[ةه] تعليمي|تعليم عن بعد|منص[ةه] كورسات|lms|تعلم الكتروني/,
+/يوتيوب|youtube|تيك توك|tiktok|netflix|نتفليكس|منص[ةه] فيديو/,
+/saas|برمجيات كخدم|خدم[ةه] اشتراكات/,
+/اوبر|uber|كريم توصيل|زي طلبات|مثل طلبات|doordash|تطبيق توصيل|منص[ةه] توصيل|مندوبين/,/خمسات|زي مستقل|مثل مستقل|عمل حر|upwork|fiverr|freelance/,
+/وظائف|توظيف|indeed|job board/,/airbnb|اير بي ان بي|booking\.com|حجز فنادق|حجز شاليهات|حجوزات فنادق/,
+/ادار[ةه] العملاء|ادار[ةه] مخازن|ادار[ةه] موارد|\berp\b|^crm$|نظام crm/,
+/تليجرام|telegram|منص[ةه] (شات|دردش|محادث)|تطبيق محادث|(?:زي|مثل|شبه) (واتس|whatsapp)/,
+/reddit|ريديت|منتدى|منتدي|forum/,/بواب[ةه] خدمات|موافقات|بواب[ةه] حكومي/,
+/chatgpt|شات جي بي تي|مساعد ذكي|اداة ذكاء|منص[ةه] ذكاء|روبوت محادثة|chatbot/,
+/تبرع|تمويل جماعي|gofundme/,/تذاكر|فعاليات|eventbrite/,/محفظ[ةه] رقمي|fintech|منص[ةه] مالي|بنك الكتروني/,
+/بودكاست|spotify|سبوتيفاي|منص[ةه] صوت/,/لوح[ةه] بيانات|منص[ةه] تحليلات|dashboard/,/تطبيق ويب|web app/]
+function extendedType(text,previous,result){
+ const match=specialist.findIndex(r=>r.test(text))
+ if(match>=0&&!/رابط |لينك |اعلان (على|علي)|زر |ربط مع /.test(text))return 11+match
+ if(previous>=11&&!/غير المشروع|بدل المنص|لغينا|مش عايز منص|عايز متجر|حولها/.test(text))return previous
+ if(result>=11&&!(previous>=0&&text.length<6))return result
+ return -1
+}
+const extras=[
+ [/دردش|شات|رسايل|رسائل|محادثات/, 'رسائل فورية',8,15,'WebSockets'],
+ [/فيديو|ريلز|reels/, 'فيديو',12,22,'FFmpeg'],
+ [/بث مباشر|لايف/, 'بث مباشر',18,35,'WebRTC'],
+ [/مجموعات|جروبات/, 'مجموعات',6,11,'PostgreSQL'],
+ [/دفع اونلاين|بواب[ةه] دفع|اشتراكات مدفوع/, 'مدفوعات',6,12,'API'],
+ [/لغتين|انجليزي|انجليزى|متعدد اللغات/, 'لغات متعددة',4,8,'i18n'],
+ [/توصيات|خوارزمي/, 'توصيات',12,24,'Python'],
+ [/تطبيق موبايل|تطبيق جوال|اندرويد/, 'تطبيق مرافق',30,60,'React Native']]
+function applyExtras(previous,text,i){
+ const active=new Set(previous||[])
+ for(const [pattern,label] of extras){
+ for(const clause of text.split(/،|,| لكن | وعايز | واضيف | وضيف | وبدل ما /)){
+ if(!pattern.test(clause))continue
+ if(/بدون|الغ[يى]|الغاء|لغينا|شيل|مش عايز|بلاش|من غير|احذف|استبعد/.test(clause))active.delete(label)
+ else active.add(label)
+ }
+ }
+ return [...active].filter(label=>!({14:['فيديو'],21:['رسائل فورية','مجموعات']})[i]?.includes(label))
+}
+const pros=[
+ ['إطلاق سريع لحملة مركزة','التوسع لمحتوى كبير يحتاج إعادة تنظيم'],
+ ['تحكم في التصميم وتدفق البيانات','تعديلات الوظائف تحتاج مطورًا'],
+ ['محرر جاهز وتحديث سهل للمحتوى','تحديث القوالب والإضافات باستمرار'],
+ ['فلاتر وقواعد بحث مخصصة','تطوير أدوات إدارة البيانات'],
+ ['ضبط تعارض المواعيد وصلاحيات الفروع','اختبار التزامن والحجوزات المتداخلة'],
+ ['تخصيص المتجر وربطه بالمحتوى','صيانة الاستضافة والإضافات'],
+ ['إعداد الشحن والدفع للسوق السعودي','التخصيص مرتبط بالباقة والتطبيقات'],
+ ['تنظيم المخزون والأسواق المتعددة','اشتراكات وتكاليف تطبيقات محتملة'],
+ ['تسجيل الطلب من صفحة المنتج','مرونة أقل للكتالوجات الكبيرة'],
+ ['حرية إعادة ترتيب تجربة الاستخدام','اختبار الصفحات المتأثرة'],
+ ['معالجة أسباب البطء بالقياس','النتيجة تعتمد على الاستضافة والكود الحالي']]
+function setupProfiles(){
+ if(guide.length>11)return
+ profiles.forEach(([name,,,scope,stack,range,,altRange,benefit,,,,question])=>{
+ const [low,high]=range.split(',').map(Number)
+ guide.push([name,'النسخة الأولى',[1,1.6,2.4].map((factor,j)=>[['١–١٢','١٣–٢٥','٢٦–٥٠'][j],scope,'Next.js وTypeScript و'+stack+' وPostgreSQL',Math.ceil(low*factor),Math.ceil(high*factor),[12,25,50][j],0])])
+ platforms.push(name+' • Custom Code');reasons.push(benefit);prompts.push(question);alternatives.push(1)
+ })
+}
+function compareOptions(i,j,pages,items,tech,low,high){
+ const p=profiles[i-11]
+ let name=platforms[i],alt=ai.type===i&&ai.alt!==undefined?ai.alt:alternatives[i]
+ let second=platforms[alt],otherTech,otherRange,why=reasons[i],benefits=pros[i],otherPros=pros[alt],custom=false
+ if(p){
+ name='Custom Code • '+p[0]
+ second=p[6]
+ otherTech=second+(/WordPress|Moodle|Laravel/.test(second)?' وPHP وMySQL':' وPostgreSQL')
+ if(/Moodle|PeerTube|Discourse|Matrix|Element|Metabase|Open WebUI|Django/.test(second))otherTech=second+' وPostgreSQL'
+ if(/ERPNext/.test(second))otherTech='ERPNext وPython وMariaDB'
+ const multiplier=[1,1.6,2.4][j]
+ otherRange=p[7].split(',').map(n=>Math.ceil(n*multiplier))
+ benefits=[p[8],p[9]];otherPros=['تجهيز أسرع عبر '+p[10],p[11]]
+ why=p[8]+' أهم عند بناء تجربة مخصصة. البديل أسرع لو المتطلبات في حدود '+p[10]+'.'
+ custom=true
+ }else{
+ if(i===1)name='Custom Code'
+ if([0,3,4].includes(i))name=guide[i][0]+' • Custom Code'
+ if([3,4,9,10].includes(i)){
+ const config={
+ 3:['WordPress + إضافات فلترة','PHP وMySQL وحقول مخصصة',[[6,12],[12,22],[22,38]],'إدارة سهلة للعناصر','أداء البحث مرتبط بالإضافات'],
+ 4:['WordPress + إضافة حجوزات','PHP وMySQL وتقويم',[[8,15],[16,28],[30,50]],'تقويم جاهز','قيود في صلاحيات الفروع'],
+ 9:['تخصيص القالب الحالي','CSS وJavaScript',[[1,2],[2,5],[5,10]],'تعديلات أسرع','قيود هيكل القالب'],
+ 10:['تحسين التسليم والتخزين','CDN وWebP وCache',[[1,2],[2,3],[3,6]],'تسريع تحميل الملفات','لا يعالج بطء الخادم الداخلي']
+ }[i]
+ second=config[0];otherTech=config[1];otherRange=config[2][j];otherPros=config.slice(3);custom=true
+ }else{
+ const rows=guide[alt][2]
+ let k=rows.findIndex(row=>row[5]>=pages&&(!row[6]||row[6]>=items))
+ if(k<0){k=2;custom=true}
+ const other=rows[k]
+ otherTech=other[2]
+ otherRange=times[alt+'-'+k]||other.slice(3,5)
+ if(custom){const scale=Math.max(pages/other[5],other[6]?items/other[6]:1);otherRange=otherRange.map(n=>Math.ceil(n*scale))}
+ }
+ why=(ai.type===i&&ai.reason||reasons[i])+' أما '+second+' فيناسبك لو الأولوية هي '+otherPros[0]+'.'
+ }
+ let added=[]
+ if(p){
+ for(const [,label,min,max,tool] of extras.filter(x=>(ai.features||[]).includes(x[1]))){
+ added.push(label);low+=min;high+=max
+ otherRange=otherRange.map((v,k)=>v+(k?max:min))
+ if(!tech.includes(tool))tech+=' و'+tool
+ if(!otherTech.includes(tool))otherTech+=' و'+tool
+ }
+ }
+ const lines=[]
+ const grid=$('options')
+ grid.replaceChildren()
+ function card(title,tech,min,max,points,label){
+ const box=document.createElement('article')
+ for(const [tag,value] of [['small',label],['h3',title],['b',min+' إلى '+max+' يوم عمل'],['p',tech],['p','الميزة • '+points[0]],['p','القيد • '+points[1]]]){
+ const el=document.createElement(tag);highlight(el,value);box.append(el);lines.push(el.textContent)
+ }
+ grid.append(box)
+ }
+ card(name,tech,low,high,benefits,'الاختيار الأول')
+ card(second,otherTech,...otherRange,otherPros,'الاختيار البديل')
+ const scope=p?'نسخة أولى للويب • '+p[3]+(added.length?' + '+added.join('، '):'')+' • بيئة Linux وDocker وGit مع خادم تطبيقات وقاعدة بيانات.':''
+ $('basis').textContent=[scope,why,custom?'التقديرات الإضافية اجتهادية لفريق تنفيذ واحد وتحتاج مراجعة النطاق.':''].filter(Boolean).join('\n')
+ colorize('basis')
+ return {low,high,tech,why,second,scope,otherRange,summary:lines.join('\n')+'\n'+$('basis').textContent}
+}
 const patterns=[/landing|هبوط/,/custom|برمجة خاصة|تعريفي/,/wordpress|وورد\s*بريس/,/كتالوج|دليل عقار|عرض عقار|عقارات|عقاري/,/حجز|حجوز|مواعيد/,/woo|ووكومرس/,/سلة|salla/,/shopify|شوبيفاي/,/easy orders|ايزي اوردر/,/إعادة تصميم|تطوير واجه/,/تسريع|تحسين سرعة/]
 const reasons=['عرض واحد ونموذج تواصل','تحكم كامل في تصميم الصفحات','إدارة المحتوى من لوحة جاهزة','البحث والتصفية بين العناصر','تنظيم المواعيد والفروع','متجر قابل للتخصيص على ووردبريس','إدارة المنتجات والشحن عبر سلة','إدارة المخزون والمقاسات على منصة مستضافة','طلب مباشر لمنتجات محدودة','تطوير الواجهة القائمة','تحسين زمن تحميل الصفحات']
 const platforms=['صفحة هبوط • HTML أو React','Custom Code • برمجة خاصة','WordPress','كتالوج مخصص • Next.js وPostgreSQL','نظام حجز • React وPostgreSQL','WooCommerce','سلة • Salla','Shopify','Easy Orders','إعادة تصميم على المنصة الحالية','تحسين أداء الموقع الحالي']
@@ -188,7 +313,7 @@ function branded(text){
  return String(text).replace(/Supabase و|Cloudflare |Workers AI|Firebase/gi,'').replace(/Cloudflare|Supabase/gi,'النظام')
 }
 function highlight(node,text){
- const pattern=/(PostgreSQL|MariaDB|MySQL|SQLite|WordPress|Shopify|Salla|Easy Orders|WooCommerce|Custom Code|Next\.js|React|Node\.js|JavaScript|TypeScript|Python|HTML|CSS|PHP|Liquid|REST API|WebP|CDN|CRM|سلة|ووردبريس|شوبيفاي)/gi
+ const pattern=/(BuddyPress|Docker|Linux|Redis|WebSockets|Django|FastAPI|FFmpeg|Laravel|Moodle|NestJS|WebRTC|PostGIS|PostgreSQL|MariaDB|MySQL|SQLite|WordPress|Shopify|Salla|Easy Orders|WooCommerce|Custom Code|Next\.js|React|Node\.js|JavaScript|TypeScript|Python|HTML|CSS|PHP|Liquid|REST API|WebP|CDN|CRM|سلة|ووردبريس|شوبيفاي)/gi
  node.replaceChildren()
  for(const [index,value] of branded(text).split(pattern).entries()){
  if(index%2===0){node.append(document.createTextNode(value));continue}
@@ -381,16 +506,24 @@ $('analyze').onclick=async()=>{
  if(turns.length&&/حجز فوري|يحجز بنفسه|حجز مؤكد|مواعيد متاحة/.test(text)&&!/بدون|مش عايز/.test(text))type=4
  if(type===''&&prev!=='')type=Number(prev)
  const prior=normalize(turns.map(t=>t.text).join(' '))
- const pick=numeric&&![5,6,7,8].includes(Number(prev))?{type}:recommend(text,prev===''?-1:Number(prev),type,prior,counts)
+ const questionOnly=prev!==''&&/^(ليه|لماذا|قارن|ايه الفرق|ما الفرق|اشمعنى)/.test(text)
+ if(questionOnly)type=Number(prev)
+ const extended=questionOnly?type:extendedType(text,prev===''?-1:Number(prev),type)
+ const oldFeatures=ai.features||[]
+ const pick=questionOnly||extended>=11?{type:extended}:numeric&&![5,6,7,8].includes(Number(prev))?{type}:recommend(text,prev===''?-1:Number(prev),type,prior,counts)
  type=pick.type
  const changed=String(type)!==prev
- if(!numeric)ai=fresh.type===type?fresh:{type,provider:fresh.provider,error:fresh.error,tentative:true,question:/^عياد[ةه]$/.test(text)?'عرض الخدمات بس ولا حجز فوري؟':/^مطعم$/.test(text)?'عرض المنيو بس ولا توصيل أو حجز طاولات؟':''}
+ if(!numeric&&!questionOnly)ai=fresh.type===type?fresh:{type,provider:fresh.provider,error:fresh.error,tentative:true,question:/^عياد[ةه]$/.test(text)?'عرض الخدمات بس ولا حجز فوري؟':/^مطعم$/.test(text)?'عرض المنيو بس ولا توصيل أو حجز طاولات؟':''}
  if(pick.reason)ai={...ai,type,reason:pick.reason,alt:pick.alt,askMarket:pick.askMarket,question:pick.question}
  if(type===1&&/مجل|مدون|مقالات|اخبار/.test(prior+' '+text))ai={...ai,type,reason:'تصميم أقسام المجلة وصفحات المقالات والبحث حسب احتياج فريق التحرير.',question:'كام صفحة أو شاشة مختلفة محتاجين؟'}
  if(type===1&&/عياد|مطعم/.test(text))ai.question=/مطعم/.test(text)?'عرض المنيو بس ولا توصيل أو حجز طاولات؟':'عرض الخدمات بس ولا حجز فوري؟'
+ if(type>=11){
+ const features=questionOnly?oldFeatures:applyExtras(changed?[]:oldFeatures,text,type)
+ ai={...ai,type,features,question:prompts[type],reason:reasons[type],tentative:false,askMarket:false}
+ }
  const group=family(type)
  $('kind').value=type
- $('pages').value=type===0?1:counts.pages||$('pages').value||positive(ai.pages)
+ $('pages').value=type===0?1:counts.pages||$('pages').value||(type>=11?'':positive(ai.pages))
  $('items').value=group?(counts[group]||(oldFamily===group?$('items').value:'')||positive(ai.items)):''
  if(changed||Object.values(counts).some(Boolean))$('size').value=''
  $('mode').textContent=numeric?'تحديث الأرقام من دليل الشركة':ai.provider?'تحليل ذكي':'تحليل محلي من دليل الشركة '+(ai.error||'')
@@ -399,9 +532,22 @@ $('analyze').onclick=async()=>{
  let ask=nextQuestion()
  if(ai.askMarket){ask='البيع في أي بلد؟';pending=''}
  else if(type!==''&&turns.length===0&&ai.tentative&&$('brief').value.trim().split(/\s+/).length<3&&$('clarify').textContent){ask=$('clarify').textContent;pending=''}
- const summary=type===''?'':$('platform').textContent+($('output').hidden?' · '+$('why').textContent:'\n'+$('days').textContent+' · '+$('answer').textContent.split('\n')[1])
- const reply=[summary,type===''?'':$('choice').textContent,ask].filter(Boolean).join('\n\n')
- turns.push({text:original,reply,ask:ask.endsWith('؟')?ask:''})
+ if(type>=11&&turns.length===0&&!counts.pages&&!ai.features.length){ask=prompts[type];pending=''}
+ const old=turns.at(-1)
+ const estimate=$('output').hidden?'':($('pages').value&&($('count').hidden||$('items').value)?'':'مبدئيًا ')+$('days').textContent
+ const summary=type===''?'':$('platform').textContent
+ const change=type>=11?(ai.features||[]).filter(f=>!oldFeatures.includes(f)).map(f=>'إضافة '+f).concat(oldFeatures.filter(f=>!ai.features.includes(f)).map(f=>'حذف '+f)).join('، '):''
+ const repeat=turns.some(t=>t.ask===ask)
+ if(repeat||!ask.endsWith('؟'))ask=''
+ if(!ask&&pending)ask=pending==='pages'?'محتاج عدد الشاشات عشان أحدد حجم التنفيذ.':'اكتب '+$('unit').textContent+' عشان يكتمل الحساب.'
+ if(old?.reply.endsWith(ask)&&ask)ask=''
+ const detail=type===''?'':(!old||changed?[summary,estimate,$('choice').textContent].filter(Boolean).join(' • '):[change,estimate!==old.estimate?estimate:''].filter(Boolean).join(' • '))
+ let reply=[detail,ask].filter(Boolean).join('\n')
+ if(!reply)reply=estimate?'المعطيات الحالية ضمن نفس نطاق التنفيذ.':'وضّح أهم وظيفة في المشروع عشان أقدر أحدد الحل.'
+ if(/ليه|لماذا|الفرق|قارن|مقارنه|مقارنة/.test(text)&&!$('output').hidden)reply=$('basis').textContent
+ if(old?.reply===reply)reply='التقدير الحالي ثابت. '+(estimate||$('question').textContent)
+ 
+ turns.push({text:original,reply,estimate,ask:ask.endsWith('؟')?ask:''})
  bubble(reply)
  $('brief').value=''
  $('brief').placeholder='اكتب ردك أو صحّح أي تفصيلة…'
@@ -448,10 +594,13 @@ function calculate(){
  if(index<0||manual!==''&&+manual<index){
  $('question').textContent='الأعداد تتجاوز نطاق الحجم المحدد. راجع الحجم أو اطلب تقديرًا خاصًا.';return
  }
- if(manual===''&&(!pages||(hasCount&&!items)))return
+ const provisional=manual===''&&(!pages||(hasCount&&!items))
  const j=manual===''?index:+manual,key=i+'-'+j
- const [pageRange,scope,tech,min,max]=rows[j]
- const [low,high]=times[key]||[min,max]
+ const [pageRange,scope,baseTech,min,max]=rows[j]
+ const comparison=compareOptions(i,j,pages||rows[j][5],items,baseTech,...(times[key]||[min,max]))
+ const {low,high,tech}=comparison
+ $('choice').textContent='البديل • '+comparison.second+' · '+comparison.otherRange.join(' إلى ')+' يوم عمل'
+ colorize('choice')
  const phases=['تحليل','تصميم','برمجة الواجهة','الربط والبيانات','اختبار','نشر']
  function split(n){
  const days=phases.map(()=>0)
@@ -463,10 +612,11 @@ function calculate(){
  const breakdown=split(high).map((d,k)=>d?phases[k]+' '+start[k]+'–'+d:'').filter(Boolean).join('  ·  ')
  $('title').textContent=[$('client').value.trim(),name,sizes[j]].filter(Boolean).join(' • ')
  $('days').textContent=low+' إلى '+high+' يوم عمل'
- $('source').textContent=times[key]?'تقدير حسب تعديل الإدارة':'تقدير حسب دليل NasharHub'
- $('answer').textContent=['الصفحات: '+(pages||pageRange)+'   •   '+unit+': '+(items||scope),'التقنيات: '+tech,'سبب الاختيار: '+(ai.type===i&&ai.reason||reasons[i]),'بديل للمقارنة: '+alternative,'توزيع تقريبي للأيام خارج جداول الدليل',breakdown,'المدة لمحتوى جاهز بلغة واحدة. اللغات الإضافية والتكاملات الخاصة تحتاج مراجعة.'].join('\n')
+ $('source').textContent=provisional?'تقدير مبدئي حسب النطاق المفترض أدناه، يتغير بتحديد الأعداد':i>=11?'تقدير أولي للنطاق المقترح خارج دليل الشركة':times[key]?'تقدير حسب تعديل الإدارة':'تقدير حسب دليل NasharHub'
+ $('answer').textContent=['الصفحات: '+(pages||pageRange)+' • '+(i>=11?'النطاق: '+scope:unit+': '+(items||scope)),'توزيع أيام الاختيار الأول',breakdown,'التقدير لمحتوى جاهز ولغة واحدة.'].join('\n')
  colorize('title','answer')
  report=['NasharHub',...['title','days','answer','source'].map(id=>$(id).textContent)].join('\n')
+ report+='\n'+comparison.summary
  $('share').href='https://wa.me/?text='+encodeURIComponent(report)
  if([0,1,3,4].includes(i))$('platform').textContent=guide[i][0]
  colorize('platform')
