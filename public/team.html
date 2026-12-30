@@ -344,7 +344,7 @@ function compareOptions(i,j,pages,items,tech,low,high){
  card(name,tech,low,high,benefits,'الاختيار الأول',0)
  card(second,otherTech,...otherRange,otherPros,'البديل',1)
  const scope=rule?(i===30&&ai.customScope?ai.customScope+' • تقدير مبدئي للأداة الأساسية فقط':rule[5][j][0])+(added.length?' + '+added.join('، '):''):p?'نسخة أولى للويب • '+p[3]+(added.length?' + '+added.join('، '):'')+' • بيئة Linux وDocker وGit مع خادم تطبيقات وقاعدة بيانات.':''
- $('basis').textContent=[scope,why,'المدة دي للتنفيذ وتكلفة الدومين والاستضافة والاشتراكات بتتحسب لوحدها',custom?'هنراجع وقت الإضافات لما نعرف تفاصيلها':''].filter(Boolean).join('\n')
+ $('basis').textContent=[scope,why,'المدة دي للتنفيذ وتكلفة الدومين والاستضافة والاشتراكات بتتحسب لوحدها','أي تعديل إضافي بنناقش تفاصيله مع العميل وبنحدد المدة التقديرية حسب حجم التعديل قبل ما نبدأ فيه'].filter(Boolean).join('\n')
  colorize('basis')
  return {low,high,tech,why,second,scope,otherRange,summary:extra.details.concat(lines).join('\n')+'\n'+$('basis').textContent}
 }
