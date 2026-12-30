@@ -58,7 +58,7 @@ let guide,times,ai={},historyKey,report,records=[]
 const sizes=['صغير','متوسط','كبير']
 async function api(action,body={}){
  const token=session.access_token
- const res=await fetch('https://nasharhub-estimator.azeco77.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body}),signal:AbortSignal.timeout(16000)})
+ const res=await fetch('https://nasharhub-estimator.azeco77.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body}),signal:AbortSignal.timeout(35000)})
  if([401,403].includes(res.status)){
  await signOut()
  throw Error('الدخول متاح لحسابات الفريق الموثقة والمصرح بها فقط.')
@@ -140,10 +140,10 @@ $('analyze').onclick=async()=>{
  if(!session)return
  const match=[10,9,8,7,5,6,0,4,3,2,1].find(i=>patterns[i].test(text))
  const type=match??(Number.isInteger(ai.type)&&guide[ai.type]?ai.type:/متجر|منتج/.test(text)?7:'')
- $('mode').textContent=ai.provider?'تحليل Workers AI · راجع الأرقام المستخرجة':'تقدير محلي من دليل NasharHub'
+ $('mode').textContent=ai.provider?'تحليل Workers AI · راجع الأرقام المستخرجة':'تقدير محلي من دليل NasharHub '+(ai.error||'')
  $('kind').value=type
  $('pages').value=type===0?1:positive(text.match(/(\d+)\s*(?:صفح|pages?)/)?.[1])||positive(ai.pages)
- $('items').value=positive(text.match(/(\d+)\s*(?:منتج|فروع|فرع|أقسام|اقسام|عنصر|products?)/)?.[1])||positive(ai.items)
+ $('items').value=positive(text.match(/(\d+)\s*(?:منتج|فروع|فرع|أقسام|اقسام|عنصر|عقار|وحد[ةا]|إعلان|اعلان|properties|products?)/)?.[1])||positive(ai.items)
  $('size').value=''
  $('fields').hidden=false
  calculate()
@@ -158,13 +158,13 @@ function calculate(){
  const value=$('kind').value
  if(!value){$('question').textContent='ما نوع المشروع المطلوب؟';return}
  const i=+value,[name,unit,rows]=guide[i],hasCount=rows[2][6]>0
- $('unit').textContent='عدد '+unit
+ $('unit').textContent=unit.startsWith('عدد')?'عدد العقارات أو العناصر':'عدد '+unit
  $('count').hidden=!hasCount
  const pages=positive($('pages').value),items=hasCount?positive($('items').value):0
  const questions=[]
  if(!pages)questions.push('كام صفحة أو شاشة مطلوبة؟')
- if(hasCount&&!items)questions.push('ما عدد '+unit+'؟')
- if(ai.question)questions.push(ai.question)
+ if(hasCount&&!items)questions.push(i===3?'كم عقارًا أو عنصرًا يعرض الموقع؟':'ما عدد '+unit+'؟')
+ if(ai.question&&ai.type===i)questions.push(ai.question)
  $('question').textContent=questions.join(' ')
  const index=rows.findIndex(row=>row[5]>=pages&&row[6]>=items)
  const manual=$('size').value
