@@ -63,7 +63,7 @@ let guide,times,ai={},historyKey,report,records=[]
 const sizes=['صغير','متوسط','كبير']
 async function api(action,body={}){
  const token=session.access_token
- const res=await fetch('https://nasharhub-estimator.azeco77.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body}),signal:AbortSignal.timeout(35000)})
+ const res=await fetch('https://nasharhub-estimator.azeco77.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body}),signal:AbortSignal.timeout(action==='ai'?95000:35000)})
  if(action!=='usage'&&[401,403].includes(res.status)){
  await signOut()
  throw Error('الدخول متاح لحسابات الفريق الموثقة والمصرح بها فقط.')
@@ -231,10 +231,24 @@ function setupProfiles(){
  })
 }
 function compareOptions(i,j,pages,items,tech,low,high){
- const p=profiles[i-11]
+ const plan=i===30?ai.plan:null
+ const p=plan?null:profiles[i-11]
  let name=platforms[i],alt=ai.type===i&&ai.alt!==undefined?ai.alt:alternatives[i]
  let second=platforms[alt],otherTech,otherRange,why=reasons[i],benefits=pros[i],otherPros=pros[alt],custom=false
- if(p){
+ if(plan){
+ const range=option=>{
+ const [ui,core,test]=option.days
+ const factor=[1,1.6,2.4][j]
+ const base=ui*factor+core+test*(1+factor)/2
+ return [Math.ceil(base*0.85),Math.ceil(base*1.25)]
+ }
+ const a=plan.primary,b=plan.alternative
+ name=a.name;second=b.name;tech=a.tech;otherTech=b.tech
+ ;[low,high]=range(a)
+ otherRange=range(b)
+ benefits=[a.pro,a.con];otherPros=[b.pro,b.con]
+ why=plan.why;custom=true
+ }else if(p){
  name='Custom Code • '+p[0]
  second=p[6]
  const altStacks=['PHP وMySQL','PHP وMySQL','PHP وPostgreSQL','Node.js وPostgreSQL وFFmpeg','PHP وMySQL','PHP وPostgreSQL وPostGIS','PHP وMySQL','PHP وMySQL','PHP وMySQL','Python وMariaDB','Matrix وPostgreSQL','Ruby وPostgreSQL وRedis','PHP وPostgreSQL','Python وPostgreSQL','PHP وMySQL','PHP وMySQL','Python وPostgreSQL','PHP وMySQL','Java وPostgreSQL','Python وPostgreSQL']
@@ -287,7 +301,7 @@ function compareOptions(i,j,pages,items,tech,low,high){
  }
  card(name,tech,low,high,benefits,'الاختيار الأول')
  card(second,otherTech,...otherRange,otherPros,'الاختيار البديل')
- const scope=p?'نسخة أولى للويب • '+p[3]+(added.length?' + '+added.join('، '):'')+' • بيئة Linux وDocker وGit مع خادم تطبيقات وقاعدة بيانات.':''
+ const scope=plan?plan.scope:p?'نسخة أولى للويب • '+p[3]+(added.length?' + '+added.join('، '):'')+' • بيئة Linux وDocker وGit مع خادم تطبيقات وقاعدة بيانات.':''
  $('basis').textContent=[scope,why,custom?'التقديرات الإضافية اجتهادية لفريق تنفيذ واحد وتحتاج مراجعة النطاق.':''].filter(Boolean).join('\n')
  colorize('basis')
  return {low,high,tech,why,second,scope,otherRange,summary:lines.join('\n')+'\n'+$('basis').textContent}
@@ -364,7 +378,7 @@ function persist(){
  if(!historyKey||!turns.length||!session)return
  const record=structuredClone(snapshot())
  const id=conversationId, account=session
- record.title=[$('client').value.trim(),guide[record.kind]?.[0],record.turns[0].text.slice(0,54)].filter(Boolean).join(' · ')
+ record.title=[$('client').value.trim(),record.ai?.plan?.title||guide[record.kind]?.[0],record.turns[0].text.slice(0,54)].filter(Boolean).join(' · ')
  $('saved').textContent='جاري الحفظ…'
  queue=queue.then(async()=>{
  if(session!==account)return
@@ -503,6 +517,7 @@ $('analyze').onclick=async()=>{
  const clipped=context.length>9500?context.slice(0,1500)+'\n…\n'+context.slice(-7900):context
  const fresh=numeric?null:await api('ai',{text:clipped.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\S+@\S+|\+?\d[\d -]{8,}/g,'…')}).catch(()=>({}))
  if(!session)return
+ if(!numeric&&ai.plan&&!fresh.provider){bubble('تعذّر تحديث التقدير المتخصص. جرّب إرسال التعديل مرة تانية.');return}
  if(!numeric){syncUsage();setTimeout(syncUsage,15000)}
  let type=numeric?Number(prev):fresh.provider&&guide[fresh.type]?fresh.type:infer(text)
  if(turns.length&&/عرض الخدمات بس|عرض المنيو بس|تعريفي بس/.test(text))type=2
@@ -511,7 +526,7 @@ $('analyze').onclick=async()=>{
  const prior=normalize(turns.map(t=>t.text).join(' '))
  const questionOnly=prev!==''&&/^(ليه|لماذا|قارن|ايه الفرق|ما الفرق|اشمعنى)/.test(text)
  if(questionOnly)type=Number(prev)
- const extended=questionOnly?type:extendedType(text,prev===''?-1:Number(prev),type)
+ const extended=questionOnly?type:fresh?.plan||numeric&&ai.plan?30:extendedType(text,prev===''?-1:Number(prev),type)
  const oldFeatures=ai.features||[]
  const pick=questionOnly||extended>=11?{type:extended}:numeric&&![5,6,7,8].includes(Number(prev))?{type}:recommend(text,prev===''?-1:Number(prev),type,prior,counts)
  type=pick.type
@@ -521,8 +536,8 @@ $('analyze').onclick=async()=>{
  if(type===1&&/مجل|مدون|مقالات|اخبار/.test(prior+' '+text))ai={...ai,type,reason:'تصميم أقسام المجلة وصفحات المقالات والبحث حسب احتياج فريق التحرير.',question:'كام صفحة أو شاشة مختلفة محتاجين؟'}
  if(type===1&&/عياد|مطعم/.test(text))ai.question=/مطعم/.test(text)?'عرض المنيو بس ولا توصيل أو حجز طاولات؟':'عرض الخدمات بس ولا حجز فوري؟'
  if(type>=11){
- const features=questionOnly?oldFeatures:applyExtras(changed?[]:oldFeatures,text,type)
- ai={...ai,type,features,question:prompts[type],reason:reasons[type],tentative:false,askMarket:false}
+ const features=ai.plan?[]:questionOnly?oldFeatures:applyExtras(changed?[]:oldFeatures,text,type)
+ ai={...ai,type,features,question:ai.plan?ai.question:prompts[type],reason:ai.plan?ai.plan.why:reasons[type],tentative:false,askMarket:false}
  }
  const group=family(type)
  $('kind').value=type
@@ -535,11 +550,12 @@ $('analyze').onclick=async()=>{
  let ask=nextQuestion()
  if(ai.askMarket){ask='البيع في أي بلد؟';pending=''}
  else if(type!==''&&turns.length===0&&ai.tentative&&$('brief').value.trim().split(/\s+/).length<3&&$('clarify').textContent){ask=$('clarify').textContent;pending=''}
- if(type>=11&&turns.length===0&&!counts.pages&&!ai.features.length){ask=prompts[type];pending=''}
+ if(ai.plan&&ai.question&&!turns.some(t=>t.ask===ai.question)){ask=ai.question;pending=''}
+ else if(type>=11&&turns.length===0&&!counts.pages&&!ai.features.length){ask=prompts[type];pending=''}
  const old=turns.at(-1)
  const estimate=$('output').hidden?'':($('pages').value&&($('count').hidden||$('items').value)?'':'مبدئيًا ')+$('days').textContent
- const summary=type===''?'':$('platform').textContent
- const change=type>=11?(ai.features||[]).filter(f=>!oldFeatures.includes(f)).map(f=>'إضافة '+f).concat(oldFeatures.filter(f=>!ai.features.includes(f)).map(f=>'حذف '+f)).join('، '):''
+ const summary=type===''?'':$('platform').textContent+(ai.plan?' • '+ai.plan.primary.name:'')
+ const change=ai.plan?ai.plan.scope:type>=11?(ai.features||[]).filter(f=>!oldFeatures.includes(f)).map(f=>'إضافة '+f).concat(oldFeatures.filter(f=>!ai.features.includes(f)).map(f=>'حذف '+f)).join('، '):''
  const repeat=turns.some(t=>t.ask===ask)
  if(repeat||!ask.endsWith('؟'))ask=''
  if(!repeat&&!ask&&pending)ask=pending==='pages'?'محتاج عدد الشاشات عشان أحدد حجم التنفيذ.':'اكتب '+$('unit').textContent+' عشان يكتمل الحساب.'
@@ -573,11 +589,12 @@ function calculate(){
  $('question').textContent=ai.question||'وضّح المطلوب من الزائر أو اختار نوع المشروع يدويًا.'
  return
  }
- const i=+value,[name,field,rows]=guide[i],hasCount=rows[2][6]>0
+ const i=+value,[baseName,field,rows]=guide[i],hasCount=rows[2][6]>0
+ const name=i===30&&ai.plan?ai.plan.title:baseName
  const unit=i===4?'الفروع':field
  const selected=ai.type===i
  $('certainty').textContent=selected&&!ai.tentative?'المنصة المقترحة':'ترشيح مبدئي'
- $('platform').textContent=platforms[i]
+ $('platform').textContent=i===30&&ai.plan?name:platforms[i]
  const alt=selected&&ai.alt!==undefined?ai.alt:alternatives[i]
  const alternative=({3:'WordPress مع إضافة للفلترة وإدارة الوحدات',4:'WordPress مع إضافة حجز وتقويم متاح',9:'تخصيص القالب الحالي بدل بناء واجهة جديدة',10:'تحسين التخزين المؤقت وضغط ملفات الموقع'})[i]||platforms[alt]+' — '+reasons[alt]
  $('choice').textContent='البديل • '+alternative
@@ -599,7 +616,8 @@ function calculate(){
  }
  const provisional=manual===''&&(!pages||(hasCount&&!items))
  const j=manual===''?index:+manual,key=i+'-'+j
- const [pageRange,scope,baseTech,min,max]=rows[j]
+ const [pageRange,baseScope,baseTech,min,max]=rows[j]
+ const scope=ai.plan?.scope||baseScope
  const comparison=compareOptions(i,j,pages||rows[j][5],items,baseTech,...(times[key]||[min,max]))
  const {low,high,tech}=comparison
  $('choice').textContent='البديل • '+comparison.second+' · '+comparison.otherRange.join(' إلى ')+' يوم عمل'
