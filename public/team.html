@@ -27,7 +27,7 @@ input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px
 <div class="row"><input id="client" placeholder="اسم العميل للحفظ فقط" aria-label="اسم العميل" style="flex:2;min-width:155px;margin:0"><button id="analyze" class="primary">تحليل المتطلبات ←</button></div>
 </section>
 <section id="fields" hidden>
-<small id="mode"></small>
+<small id="mode"></small><div id="suggestion" aria-live="polite" style="background:#eff6ff;border-radius:14px;padding:16px;margin:12px 0"><small id="certainty"></small><h2 id="platform"></h2><p id="why"></p><p id="clarify"></p></div>
 <label>نوع المشروع<select id="kind"></select></label>
 <div class="row"><label>عدد الصفحات<input id="pages" type="number" min="1" inputmode="numeric"></label><label id="count"><span id="unit"></span><input id="items" type="number" min="1" inputmode="numeric"></label><label>الحجم<select id="size"><option value="">تلقائي</option><option value="0">صغير</option><option value="1">متوسط</option><option value="2">كبير</option></select></label></div>
 <p id="question"></p></section>
@@ -127,7 +127,16 @@ $('save').onclick=async()=>{
 }
 const patterns=[/landing|هبوط/,/custom|برمجة خاصة|تعريفي/,/wordpress|وورد\s*بريس/,/كتالوج|دليل عقار|عرض عقار|عقارات|عقاري/,/حجز|حجوز|مواعيد/,/woo|ووكومرس/,/سلة|salla/,/shopify|شوبيفاي/,/easy orders|ايزي اوردر/,/إعادة تصميم|تطوير واجه/,/تسريع|تحسين سرعة/]
 const reasons=['عرض واحد ونموذج تواصل','تحكم كامل في تصميم الصفحات','إدارة المحتوى من لوحة جاهزة','البحث والتصفية بين العناصر','تنظيم المواعيد والفروع','متجر قابل للتخصيص على ووردبريس','إدارة المنتجات والشحن عبر سلة','إدارة المخزون والمقاسات على منصة مستضافة','طلب مباشر لمنتجات محدودة','تطوير الواجهة القائمة','تحسين زمن تحميل الصفحات']
+const platforms=['صفحة هبوط • HTML أو React','برمجة خاصة • Next.js','WordPress','كتالوج مخصص • Next.js وPostgreSQL','نظام حجز • React وPostgreSQL','WooCommerce','سلة • Salla','Shopify','Easy Orders','إعادة تصميم على المنصة الحالية','تحسين أداء الموقع الحالي']
+const prompts=['المطلوب تجميع بيانات ولا حجز مؤكد أو شراء؟','المحتوى ثابت ولا الفريق هيعدّله باستمرار؟','الموقع لعرض المحتوى فقط ولا فيه بيع أونلاين؟','الزائر هيتواصل للاستفسار ولا هيدفع على الموقع؟','المواعيد بتتأكد فورًا ولا الموظف بيتصل بالعميل؟','المتجر هيشتغل على موقع ووردبريس موجود؟','إيه بلد النشاط وشركات الشحن المطلوبة؟','البيع في أنهي بلد وهل فيه منصة حالية؟','الطلب لمنتج واحد ولا محتاج سلة مشتريات؟','إيه المنصة الحالية والأجزاء اللي محتاجة تعديل؟','أنهي صفحات فيها بطء وعلى أي جهاز؟']
 const alternatives=[2,2,1,2,1,7,7,5,6,1,9]
+function localType(text){
+ if(/مش عايز|بدون|بلاش|مش محتاج|not |without/.test(text))return ''
+ if(/وورد\s*بريس|wordpress/.test(text)&&/بيع|متجر|shop/.test(text))return 5
+ if(/مواعيد|ميعاد|حجز فوري/.test(text))return 4
+ if(/عقارات|عقار|شقق/.test(text)&&/فلاتر|بحث|عرض/.test(text))return 3
+ return [10,9,8,7,5,6,0,4,3,2,1].find(i=>patterns[i].test(text))??(/متجر|منتج|بيع اونلاين/.test(text)?7:'')
+}
 const positive=n=>Number.isInteger(+n)&&+n>0?+n:''
 $('brief').oninput=()=>{$('fields').hidden=$('output').hidden=true}
 $('analyze').onclick=async()=>{
@@ -138,8 +147,7 @@ $('analyze').onclick=async()=>{
  try{
  ai=await api('ai',{text:text.replace(/\S+@\S+|\+?\d[\d -]{8,}/g,'…')}).catch(()=>({}))
  if(!session)return
- const match=[10,9,8,7,5,6,0,4,3,2,1].find(i=>patterns[i].test(text))
- const type=match??(Number.isInteger(ai.type)&&guide[ai.type]?ai.type:/متجر|منتج/.test(text)?7:'')
+ const type=ai.provider?(guide[ai.type]?ai.type:''):localType(text)
  $('mode').textContent=ai.provider?'تحليل Workers AI · راجع الأرقام المستخرجة':'تقدير محلي من دليل NasharHub '+(ai.error||'')
  $('kind').value=type
  $('pages').value=type===0?1:positive(text.match(/(\d+)\s*(?:صفح|pages?)/)?.[1])||positive(ai.pages)
@@ -151,20 +159,30 @@ $('analyze').onclick=async()=>{
  $('fields').scrollIntoView({behavior:'smooth',block:'start'})
  }finally{$('analyze').disabled=$('brief').disabled=false}
 }
-$('kind').onchange=()=>{$('items').value=$('size').value='';ai={};calculate()}
+$('kind').onchange=()=>{$('items').value=$('size').value='';ai={};$('mode').textContent='اختيار يدوي';calculate()}
 for(const id of ['pages','items','size','client'])$(id).oninput=()=>{if(!$('fields').hidden)calculate()}
 function calculate(){
  $('output').hidden=true
  const value=$('kind').value
- if(!value){$('question').textContent='ما نوع المشروع المطلوب؟';return}
+ $('suggestion').hidden=!value
+ if(!value){
+ $('count').hidden=true
+ $('question').textContent=ai.question||'وضّح المطلوب من الزائر أو اختار نوع المشروع يدويًا.'
+ return
+ }
  const i=+value,[name,unit,rows]=guide[i],hasCount=rows[2][6]>0
+ const selected=ai.type===i
+ $('certainty').textContent=selected&&!ai.tentative?'المنصة المقترحة':'ترشيح مبدئي'
+ $('platform').textContent=platforms[i]
+ $('why').textContent=selected&&ai.reason||reasons[i]
+ $('clarify').textContent=selected&&ai.question||((ai.tentative||!ai.provider)?prompts[i]:'')
  $('unit').textContent=unit.startsWith('عدد')?'عدد العقارات أو العناصر':'عدد '+unit
  $('count').hidden=!hasCount
  const pages=positive($('pages').value),items=hasCount?positive($('items').value):0
  const questions=[]
  if(!pages)questions.push('كام صفحة أو شاشة مطلوبة؟')
  if(hasCount&&!items)questions.push(i===3?'كم عقارًا أو عنصرًا يعرض الموقع؟':'ما عدد '+unit+'؟')
- if(ai.question&&ai.type===i)questions.push(ai.question)
+
  $('question').textContent=questions.join(' ')
  const index=rows.findIndex(row=>row[5]>=pages&&row[6]>=items)
  const manual=$('size').value
