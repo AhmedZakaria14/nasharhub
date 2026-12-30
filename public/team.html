@@ -10,20 +10,20 @@ main{width:min(990px,94%);margin:auto;padding-bottom:55px}header,nav,.row{displa
 input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px;border:1px solid #c7d8e9;color:inherit;background:white;max-width:100%}input,textarea,select{width:100%;margin:5px 0 12px}textarea{resize:vertical;min-height:115px;font-size:18px}button,a,summary{cursor:pointer;font-weight:500;text-decoration:none}button:hover,a:hover{background:#e5f2ff}button.primary{color:white;background:#1164bc;border-color:#1164bc}button:disabled{opacity:.55}label{display:block;flex:1;min-width:110px}form{max-width:445px;margin:8vh auto 0}form button{width:100%;margin:6px 0}#output{border-top:4px solid #196cc2}#days{font-weight:bold;font-size:32px;color:#075bb1}#status{color:#934511;text-align:center}#list button{display:block;width:100%;text-align:right;margin-top:8px}summary{color:#14589b}#answer{line-height:1.95;margin:14px 0}small{display:block} [hidden]{display:none!important}
 @media(max-width:600px){.row>*{flex:auto}.row label{width:44%}nav button{font-size:14px;padding:8px}header{padding:13px 0}input,select{padding:10px 6px}}
 @media print{body{background:white}main>*:not(header,#desk),#desk>*:not(#output),nav,.row{display:none}section{box-shadow:none}}
-#thread{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}#thread p{width:fit-content;max-width:91%;border-radius:16px;padding:11px 16px;margin:0;overflow-wrap:anywhere;flex:none}.mine{background:#115daf;color:white;align-self:flex-start;border-bottom-right-radius:3px!important}.reply{background:#eef4fb;align-self:flex-end;border-bottom-left-radius:3px!important}#brief{min-height:78px;margin:14px 0 6px}#thread:empty{display:none}#thread:not(:empty){padding-bottom:6px}#analyze{min-width:105px}.chatHead{justify-content:space-between}.chatHead h1{font-size:26px}#fresh{font-size:14px}#clarify,#question{display:none}</style>
+#thread{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}#thread p{width:fit-content;max-width:91%;border-radius:16px;padding:11px 16px;margin:0;overflow-wrap:anywhere;flex:none}.mine{background:#115daf;color:white;align-self:flex-start;border-bottom-right-radius:3px!important}.reply{background:#eef4fb;align-self:flex-end;border-bottom-left-radius:3px!important}#brief{min-height:78px;margin:14px 0 6px}#thread:empty{display:none}#thread:not(:empty){padding-bottom:6px}#analyze{min-width:105px}.chatHead{justify-content:space-between}.chatHead h1{font-size:26px}#fresh{font-size:14px}#clarify,#question{display:none}#quota{background:linear-gradient(115deg,#f4faff,#fff);padding:18px 22px}#forecast{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}#forecast div{flex:1 1 190px;background:#e6f6f1;padding:10px 14px;border-radius:12px;color:#105947}#forecast div+div{background:#eeeafd;color:#513991}#forecast strong{display:block;font-size:19px}mark{border-radius:6px;padding:1px 5px;font-weight:600;box-shadow:inset 0 -2px #0000000c;box-decoration-break:clone;-webkit-box-decoration-break:clone}mark.stack{color:#194b9a;background:#dceaff}mark.lang{color:#64359a;background:#f0e3ff}mark.db{color:#065c49;background:#cdf6e6}mark.platform{color:#863d08;background:#ffebc8}#saved{color:#326153;margin-top:6px}#why,#answer,.reply{line-height:2}#choice{margin-top:8px}#thread p{line-height:2}</style>
 <main>
-<header><b dir="ltr">Nashar<span>Hub</span></b><nav hidden id="nav"><button id="archive">تقديراتي</button><button id="settings" hidden>الإدارة</button><button id="logout">خروج</button></nav></header>
+<header><b dir="ltr">Nashar<span>Hub</span></b><nav hidden id="nav"><button id="archive">محادثاتي</button><button id="settings" hidden>الإدارة</button><button id="logout">خروج</button></nav></header>
 <p id="status" role="status"></p>
 <form id="login"><small>مساحة فريق ناشر هب</small><h1>تسجيل الدخول</h1><label>بريد العمل<input type="email" dir="ltr" id="email" autocomplete="username" required></label><label>كلمة المرور<input type="password" id="password" dir="ltr" autocomplete="current-password" required></label><button class="primary">دخول الفريق</button></form>
-<div id="desk" hidden><section id="quota" aria-label="استهلاك حساب Cloudflare اليومي">
+<div id="desk" hidden><section id="quota" aria-label="استهلاك الحساب اليومي">
 <div class="row" style="justify-content:space-between"><strong>حصة الذكاء الاصطناعي اليومية</strong><button id="syncUsage">تحديث الآن</button></div>
 <div id="numbers" hidden><div class="row" style="justify-content:space-between"><b id="used"></b><b id="remaining"></b></div>
 <progress id="bar" aria-label="نسبة الاستهلاك" max="100" style="width:100%;accent-color:#136abe;height:14px"></progress>
-<div id="stats"></div></div><small id="stamp" role="status">جاري قراءة استهلاك Cloudflare…</small>
+<div id="forecast"><div>تحليلات متبقية تقديريًا<strong id="left"></strong></div><div>التجدد بتوقيت مصر<strong id="resetTime"></strong></div></div><div id="stats"></div></div><small id="stamp" role="status">جاري قراءة الاستهلاك…</small>
 </section>
-<details><summary>تغيير كلمة المرور</summary><input id="newPass" type="password" autocomplete="new-password" placeholder="كلمة مرور جديدة من 12 حرفًا على الأقل"><button id="change">تغيير كلمة المرور</button></details><details id="history"><summary>السجل على هذا الجهاز</summary><div id="list"></div></details>
+<details><summary>تغيير كلمة المرور</summary><input id="newPass" type="password" autocomplete="new-password" placeholder="كلمة مرور جديدة من 12 حرفًا على الأقل"><button id="change">تغيير كلمة المرور</button></details><details id="history"><summary>محادثاتي</summary><div id="list"></div></details>
 <details id="admin" hidden><summary>إدارة أعضاء الفريق ومدد التنفيذ</summary>
-<label>بريد أعضاء الفريق المسجلين في Supabase المسموح لها بالدخول، بريد في كل سطر<textarea dir="ltr" id="emails"></textarea></label>
+<label>عناوين البريد المسموح لها بالدخول، بريد في كل سطر<textarea dir="ltr" id="emails"></textarea></label>
 <select id="rule" aria-label="نوع المشروع والحجم"></select><div class="row"><label>من يوم<input type="number" min="1" max="365" id="low"></label><label>إلى يوم<input type="number" min="1" max="365" id="high"></label></div>
 <button id="save" class="primary">حفظ التغييرات</button> <button id="reset">استعادة مدة الدليل</button></details>
 <div class="row chatHead"><h1>تقدير المشروع</h1><button id="fresh">＋ محادثة جديدة</button></div>
@@ -31,8 +31,8 @@ input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px
 <div id="thread" role="log" aria-live="polite"></div><label>رسالتك<textarea id="brief" maxlength="1500" placeholder="مثال — متجر ملابس على Shopify فيه ٨ صفحات و٨٠ منتج، مع مقاسات وألوان"></textarea></label>
 <div class="row"><input id="client" placeholder="اسم العميل للحفظ فقط" aria-label="اسم العميل" style="flex:2;min-width:155px;margin:0"><button id="analyze" class="primary">إرسال ←</button></div>
 </section>
-<section id="fields" hidden>
-<small id="mode"></small><div id="suggestion" aria-live="polite" style="background:#eff6ff;border-radius:14px;padding:16px;margin:12px 0"><small id="certainty"></small><h2 id="platform"></h2><p id="why"></p><p id="clarify"></p></div>
+<small id="saved" role="status"></small><section id="fields" hidden>
+<small id="mode"></small><div id="suggestion" aria-live="polite" style="background:#eff6ff;border-radius:14px;padding:16px;margin:12px 0"><small id="certainty"></small><h2 id="platform"></h2><p id="why"></p><p id="choice"></p><p id="clarify"></p></div>
 <label>نوع المشروع<select id="kind"></select></label>
 <div class="row"><label>عدد الصفحات<input id="pages" type="number" min="1" inputmode="numeric"></label><label id="count"><span id="unit"></span><input id="items" type="number" min="1" inputmode="numeric"></label><label>الحجم<select id="size"><option value="">تلقائي</option><option value="0">صغير</option><option value="1">متوسط</option><option value="2">كبير</option></select></label></div>
 <p id="question"></p></section>
@@ -68,10 +68,11 @@ async function api(action,body={}){
  await signOut()
  throw Error('الدخول متاح لحسابات الفريق الموثقة والمصرح بها فقط.')
  }
+ if(res.status===409)throw Object.assign(Error('المحادثة اتعدلت من جهاز تاني. افتح أحدث نسخة من السجل.'),{status:409})
  if(!res.ok)throw Error('تعذر تنفيذ الطلب. راجع البيانات والاتصال.')
  return res.json()
 }
-$('logout').onclick=()=>signOut().then(()=>location.reload())
+$('logout').onclick=async()=>{await queue;await signOut();location.reload()}
 $('login').onsubmit=async event=>{
  event.preventDefault()
  notice('جاري تسجيل الدخول…')
@@ -95,12 +96,17 @@ async function syncUsage(){
  $('remaining').textContent='المتبقي '+fmt(Math.max(0,u.limit-u.used))
  $('bar').value=Math.min(100,percentage)
  $('stats').textContent=fmt(percentage)+'% من حصة الحساب • '+fmt(u.requests)+' طلب • اليوم حسب UTC'
- $('stamp').textContent='آخر قراءة من Cloudflare '+new Date(u.checked).toLocaleTimeString('ar-EG')+' • تحديث كل دقيقة، وقد يتأخر تسجيل الطلبات'
+ $('stamp').textContent='آخر تحديث '+new Date(u.checked).toLocaleTimeString('ar-EG')+' • تحديث كل دقيقة، وقد يتأخر تسجيل الطلبات'
+ const mean=u.requests?u.used/u.requests:0
+ $('left').textContent=mean?fmt(Math.floor(Math.max(0,u.limit-u.used)/mean))+' تحليل':'بانتظار أول تحليل'
+ const resetAt=Date.parse(u.day+'T00:00:00Z')+86400000
+ $('resetTime').textContent=new Date(resetAt).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})
+ if(mean)$('stats').textContent+=' • متوسط التحليل '+fmt(mean)+' وحدة'
  usageDay=u.day
  $('numbers').hidden=false
  }catch{
  if(usageDay!==new Date().toISOString().slice(0,10))$('numbers').hidden=true
- $('stamp').textContent=$('numbers').hidden?'تعذّر جلب الاستهلاك من Cloudflare':'تعذّر التحديث • '+$('stamp').textContent.replace(/^تعذّر التحديث • /,'')
+ $('stamp').textContent=$('numbers').hidden?'تعذّر جلب الاستهلاك':'تعذّر التحديث • '+$('stamp').textContent.replace(/^تعذّر التحديث • /,'')
  }finally{
  reading=false
  $('syncUsage').disabled=false
@@ -119,8 +125,7 @@ async function openDesk(user){
  if(user!==session?.user)return
  guide=data.guide;times=data.times
  historyKey='estimates:'+user.id
- records=JSON.parse(localStorage.getItem(historyKey)||'[]')
- renderHistory()
+ records=[];versions.clear();renderHistory()
 
  $('kind').replaceChildren(new Option('اختر نوع المشروع',''))
  $('rule').replaceChildren()
@@ -133,9 +138,10 @@ async function openDesk(user){
  loadRule()
  $('desk').hidden=$('nav').hidden=false
  syncUsage()
- restore(JSON.parse(sessionStorage.getItem(historyKey+':chat')||'{}'))
+ restore()
  $('login').reset()
  notice('')
+ try{await migrateHistory();await refreshHistory()}catch{notice('تعذّر تحميل السجل. افتح محادثاتي لإعادة المحاولة.')}
  }catch(e){notice(e.message);await signOut()}
 }
 for(const [button,id] of [['settings','admin'],['archive','history']])$(button).onclick=()=>{$(id).open=!$(id).open;$(id).scrollIntoView({block:'nearest'})}
@@ -164,9 +170,9 @@ $('save').onclick=async()=>{
 }
 const patterns=[/landing|هبوط/,/custom|برمجة خاصة|تعريفي/,/wordpress|وورد\s*بريس/,/كتالوج|دليل عقار|عرض عقار|عقارات|عقاري/,/حجز|حجوز|مواعيد/,/woo|ووكومرس/,/سلة|salla/,/shopify|شوبيفاي/,/easy orders|ايزي اوردر/,/إعادة تصميم|تطوير واجه/,/تسريع|تحسين سرعة/]
 const reasons=['عرض واحد ونموذج تواصل','تحكم كامل في تصميم الصفحات','إدارة المحتوى من لوحة جاهزة','البحث والتصفية بين العناصر','تنظيم المواعيد والفروع','متجر قابل للتخصيص على ووردبريس','إدارة المنتجات والشحن عبر سلة','إدارة المخزون والمقاسات على منصة مستضافة','طلب مباشر لمنتجات محدودة','تطوير الواجهة القائمة','تحسين زمن تحميل الصفحات']
-const platforms=['صفحة هبوط • HTML أو React','برمجة خاصة • Next.js','WordPress','كتالوج مخصص • Next.js وPostgreSQL','نظام حجز • React وPostgreSQL','WooCommerce','سلة • Salla','Shopify','Easy Orders','إعادة تصميم على المنصة الحالية','تحسين أداء الموقع الحالي']
+const platforms=['صفحة هبوط • HTML أو React','Custom Code • برمجة خاصة','WordPress','كتالوج مخصص • Next.js وPostgreSQL','نظام حجز • React وPostgreSQL','WooCommerce','سلة • Salla','Shopify','Easy Orders','إعادة تصميم على المنصة الحالية','تحسين أداء الموقع الحالي']
 const prompts=['المطلوب تجميع بيانات ولا حجز مؤكد أو شراء؟','المحتوى ثابت ولا الفريق هيعدّله باستمرار؟','الموقع لعرض المحتوى فقط ولا فيه بيع أونلاين؟','الزائر هيتواصل للاستفسار ولا هيدفع على الموقع؟','المواعيد بتتأكد فورًا ولا الموظف بيتصل بالعميل؟','المتجر هيشتغل على موقع ووردبريس موجود؟','إيه بلد النشاط وشركات الشحن المطلوبة؟','البيع في أنهي بلد وهل فيه منصة حالية؟','الطلب لمنتج واحد ولا محتاج سلة مشتريات؟','إيه المنصة الحالية والأجزاء اللي محتاجة تعديل؟','أنهي صفحات فيها بطء وعلى أي جهاز؟']
-const alternatives=[2,2,1,2,1,7,7,5,6,1,9]
+const alternatives=[2,2,1,2,2,7,7,5,7,1,9]
 function localType(text){
  if(/مش عايز|بدون|بلاش|مش محتاج|not |without/.test(text))return ''
  if(/وورد\s*بريس|wordpress/.test(text)&&/بيع|متجر|shop/.test(text))return 5
@@ -178,20 +184,106 @@ const positive=n=>Number.isInteger(+n)&&+n>0?+n:''
 let turns=[], pending='', busy=false, conversationId=''
 const inputs=['kind','pages','items','size','client']
 const normalize=s=>s.toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[أإآ]/g,'ا').trim()
+function branded(text){
+ return String(text).replace(/Supabase و|Cloudflare |Workers AI|Firebase/gi,'').replace(/Cloudflare|Supabase/gi,'النظام')
+}
+function highlight(node,text){
+ const pattern=/(PostgreSQL|MariaDB|MySQL|SQLite|WordPress|Shopify|Salla|Easy Orders|WooCommerce|Custom Code|Next\.js|React|Node\.js|JavaScript|TypeScript|Python|HTML|CSS|PHP|Liquid|REST API|WebP|CDN|CRM|سلة|ووردبريس|شوبيفاي)/gi
+ node.replaceChildren()
+ for(const [index,value] of branded(text).split(pattern).entries()){
+ if(index%2===0){node.append(document.createTextNode(value));continue}
+ const mark=document.createElement('mark')
+ mark.className=/sql|mariadb/i.test(value)?'db':/wordpress|shopify|salla|easy orders|commerce|سلة|شوبيفاي|ووردبريس/i.test(value)?'platform':/script|python|html|css|php|liquid/i.test(value)?'lang':'stack'
+ mark.textContent=value
+ node.append(mark)
+ }
+}
+function colorize(...ids){for(const id of ids)highlight($(id),$(id).textContent)}
+function recommend(text,previous,predicted,prior,counts){
+ const storeTypes=[5,6,7,8]
+ const all=prior+' '+text
+ const country=Array.from(all.matchAll(/السعودي[هة]|الرياض|جده|جدة|مصر|القاهره|القاهرة|الامارات|دبي|الكويت|الاردن|قطر|عمان|دولي|عالمي|كذا دول|عده دول|عدة دول|saudi|egypt|uae|international/g)).at(-1)?.[0]||''
+ const sa=/السعود|الرياض|جد|saudi/.test(country)
+ const eg=/مصر|القاهر|egypt/.test(country)
+ const shop=/شوبيفاي|سلة|ايزي اوردر|متجر|منتج|بيع اونلاين|تجاره الكترونيه|تجارة الكترونية|شحن|الدفع عند|shop|ecommerce/.test(text)||storeTypes.includes(predicted)||storeTypes.includes(previous)
+ if(/تحسين سرع|تسريع|تقيل|بط[يء]|اعاده تصميم|اعادة تصميم/.test(text))return {type:/تصميم/.test(text)?9:10}
+ if(/بدون حجز|مش عايز حجز|تعريفي بس|عرض الخدمات بس|المنيو بس/.test(text))return {type:1}
+ if(/حجز فوري|يحجز بنفسه|مواعيد متاح|حجز مؤكد|الحجز اونلاين|يحجز اونلاين/.test(text))return {type:4}
+ if(/عقار|شقق|كتالوج/.test(text)&&!/اعلان|صفحة هبوط/.test(text))return {type:3}
+ if(/برمجة خاصة|برمجه خاصه|custom code/.test(text)&&!/مش عايز|بدون/.test(text))return {type:1}
+ if(shop){
+ const productCount=counts.shop|| (storeTypes.includes(previous)?positive($('items').value):0)
+ const single=productCount===1||(!productCount&&/منتج واحد|طلب مباشر|عرض واحد/.test(all))
+ const direct=/استلام|يستلم|طلب مباشر|cod/.test(all)
+ const explicit=/مش عايز|بدون|بلاش/.test(text)?-1:/شوبيفاي|shopify/.test(text)?7:/سلة|سله|salla/.test(text)?6:/ايزي اوردر|easy orders/.test(text)?8:/ووكومرس|woocommerce/.test(text)?5:-1
+ const type=explicit>=0?explicit:sa?6:(eg&&productCount<=10&&(direct||single||productCount>0))||(!country&&single&&direct)?8:7
+ const alt=type===7?(sa?6:(eg||single)&&productCount<=10?8:5):7
+ const reason=type===6?'إدارة متجر محلي وخيارات الشحن والدفع للسوق السعودي.':type===8?'نموذج طلب مباشر مناسب للعروض وسهولة تسجيل بيانات التوصيل.':type===7?'إدارة المنتجات والمخزون والمقاسات مع دعم التوسع لأسواق متعددة.':reasons[5]
+ return {type,alt,reason,askMarket:!country&&explicit<0,question:!country?'البيع في أي بلد؟':'كام منتج هيتعرض في المتجر؟'}
+ }
+ if(/مجلة|مجله|مدونه|مدونة|اخبار|مقالات|موقع شركة|تعريفي|عياده|عيادة|مطعم/.test(text)||predicted===2)return {type:1}
+ return {type:predicted}
+}
 function bubble(text,own=false){
  const line=document.createElement('p')
  line.className=own?'mine':'reply'
- line.textContent=text
+ highlight(line,text)
  $('thread').append(line)
  $('thread').scrollTop=$('thread').scrollHeight
 }
 function snapshot(){
  return {turns,pending,ai,conversationId,mode:$('mode').textContent,...Object.fromEntries(inputs.map(id=>[id,$(id).value]))}
 }
+const versions=new Map()
+let queue=Promise.resolve(),more=false
 function persist(){
- if(!historyKey)return
- try{sessionStorage.setItem(historyKey+':chat',JSON.stringify(snapshot()))}
- catch{notice('تعذّر حفظ المحادثة على الجهاز.')}
+ if(!historyKey||!turns.length||!session)return
+ const record=structuredClone(snapshot())
+ const id=conversationId, account=session
+ record.title=[$('client').value.trim(),guide[record.kind]?.[0],record.turns[0].text.slice(0,54)].filter(Boolean).join(' · ')
+ $('saved').textContent='جاري الحفظ…'
+ queue=queue.then(async()=>{
+ if(session!==account)return
+ const result=await api('writeChat',{record,id,version:versions.get(id)||0})
+ versions.set(id,result.version)
+ if(id===conversationId)$('saved').textContent='تم الحفظ في حسابك'
+ records=[{conversationId:id,title:record.title,modified:result.modified},...records.filter(r=>r.conversationId!==id)]
+ renderHistory()
+ }).catch(e=>{if(id===conversationId)$('saved').textContent='تعذر الحفظ. '+e.message})
+ return queue
+}
+async function refreshHistory(offset=0){
+ await queue
+ const result=await api('history',{offset})
+ records=offset?records.concat(result.records):result.records
+ more=result.more
+ renderHistory()
+}
+async function loadChat(id){
+ if(busy)return
+ await queue
+ try{
+ const result=await api('readChat',{id})
+ versions.set(id,result.version)
+ restore(result.record)
+ $('saved').textContent='محفوظة في حسابك'
+ }catch(e){notice(e.message)}
+}
+async function migrateHistory(){
+ const old=JSON.parse(localStorage.getItem(historyKey)||'[]')
+ const draft=JSON.parse(sessionStorage.getItem(historyKey+':chat')||'null')
+ if(draft?.turns?.length)old.unshift(draft)
+ const imported=new Set()
+ for(const item of old){
+ const id=item.conversationId||crypto.randomUUID()
+ if(imported.has(id))continue
+ const entries=item.turns|| (item.brief?[{text:item.brief,reply:item.title||''}]:[])
+ if(!entries.length)continue
+ const record={...item,conversationId:id,turns:entries,title:item.title||entries[0].text.slice(0,60)}
+ try{await api('writeChat',{record,id,version:0})}catch(e){if(e.status!==409)throw e}
+ imported.add(id)
+ }
+ if(imported.size){localStorage.removeItem(historyKey);sessionStorage.removeItem(historyKey+':chat')}
 }
 function restore(record={}){
  if(busy)return
@@ -209,7 +301,7 @@ function restore(record={}){
  if(turns.length)calculate()
  $('history').open=false
  $('brief').placeholder=turns.length?'اكتب ردك أو صحّح أي تفصيلة…':'مثلاً عايز موقع لشركة عقارات فيه بحث وفلاتر'
- persist()
+ $('saved').textContent=''
 }
 $('fresh').onclick=()=>{restore();notice('');$('brief').focus()}
 function nextQuestion(){
@@ -282,20 +374,27 @@ $('analyze').onclick=async()=>{
  if(turns.length&&/عرض الخدمات بس|عرض المنيو بس|تعريفي بس/.test(text))type=2
  if(turns.length&&/حجز فوري|يحجز بنفسه|حجز مؤكد|مواعيد متاحة/.test(text)&&!/بدون|مش عايز/.test(text))type=4
  if(type===''&&prev!=='')type=Number(prev)
+ const prior=normalize(turns.map(t=>t.text).join(' '))
+ const pick=numeric&&![5,6,7,8].includes(Number(prev))?{type}:recommend(text,prev===''?-1:Number(prev),type,prior,counts)
+ type=pick.type
  const changed=String(type)!==prev
  if(!numeric)ai=fresh.type===type?fresh:{type,provider:fresh.provider,error:fresh.error,tentative:true,question:/^عياد[ةه]$/.test(text)?'عرض الخدمات بس ولا حجز فوري؟':/^مطعم$/.test(text)?'عرض المنيو بس ولا توصيل أو حجز طاولات؟':''}
+ if(pick.reason)ai={...ai,type,reason:pick.reason,alt:pick.alt,askMarket:pick.askMarket,question:pick.question}
+ if(type===1&&/مجل|مدون|مقالات|اخبار/.test(prior+' '+text))ai={...ai,type,reason:'تصميم أقسام المجلة وصفحات المقالات والبحث حسب احتياج فريق التحرير.',question:'كام صفحة أو شاشة مختلفة محتاجين؟'}
+ if(type===1&&/عياد|مطعم/.test(text))ai.question=/مطعم/.test(text)?'عرض المنيو بس ولا توصيل أو حجز طاولات؟':'عرض الخدمات بس ولا حجز فوري؟'
  const group=family(type)
  $('kind').value=type
  $('pages').value=type===0?1:counts.pages||$('pages').value||positive(ai.pages)
  $('items').value=group?(counts[group]||(oldFamily===group?$('items').value:'')||positive(ai.items)):''
  if(changed||Object.values(counts).some(Boolean))$('size').value=''
- $('mode').textContent=numeric?'تحديث الأرقام من دليل الشركة':ai.provider?'تحليل Workers AI':'تحليل محلي من دليل الشركة '+(ai.error||'')
+ $('mode').textContent=numeric?'تحديث الأرقام من دليل الشركة':ai.provider?'تحليل ذكي':'تحليل محلي من دليل الشركة '+(ai.error||'')
  $('fields').hidden=false
  calculate()
  let ask=nextQuestion()
- if(type!==''&&turns.length===0&&ai.tentative&&$('brief').value.trim().split(/\s+/).length<3&&$('clarify').textContent){ask=$('clarify').textContent;pending=''}
+ if(ai.askMarket){ask='البيع في أي بلد؟';pending=''}
+ else if(type!==''&&turns.length===0&&ai.tentative&&$('brief').value.trim().split(/\s+/).length<3&&$('clarify').textContent){ask=$('clarify').textContent;pending=''}
  const summary=type===''?'':$('platform').textContent+($('output').hidden?' · '+$('why').textContent:'\n'+$('days').textContent+' · '+$('answer').textContent.split('\n')[1])
- const reply=[summary,ask].filter(Boolean).join('\n\n')
+ const reply=[summary,type===''?'':$('choice').textContent,ask].filter(Boolean).join('\n\n')
  turns.push({text:original,reply,ask:ask.endsWith('؟')?ask:''})
  bubble(reply)
  $('brief').value=''
@@ -323,11 +422,14 @@ function calculate(){
  const selected=ai.type===i
  $('certainty').textContent=selected&&!ai.tentative?'المنصة المقترحة':'ترشيح مبدئي'
  $('platform').textContent=platforms[i]
+ const alt=selected&&ai.alt!==undefined?ai.alt:alternatives[i]
+ $('choice').textContent='البديل • '+platforms[alt]+' — '+reasons[alt]
  $('why').textContent=selected&&ai.reason||reasons[i]
  $('clarify').textContent=selected&&ai.question||((ai.tentative||!ai.provider)?prompts[i]:'')
  $('unit').textContent=unit.startsWith('عدد')?'عدد العقارات أو العناصر':'عدد '+unit
  $('count').hidden=!hasCount
  const pages=positive($('pages').value),items=hasCount?positive($('items').value):0
+ colorize('platform','why','choice')
  const questions=[]
  if(!pages)questions.push('كام صفحة أو شاشة مطلوبة؟')
  if(hasCount&&!items)questions.push(i===3?'كم عقارًا أو عنصرًا يعرض الموقع؟':'ما عدد '+unit+'؟')
@@ -354,29 +456,26 @@ function calculate(){
  $('title').textContent=[$('client').value.trim(),name,sizes[j]].filter(Boolean).join(' • ')
  $('days').textContent=low+' إلى '+high+' يوم عمل'
  $('source').textContent=times[key]?'تقدير حسب تعديل الإدارة':'تقدير حسب دليل NasharHub'
- $('answer').textContent=['الصفحات: '+(pages||pageRange)+'   •   '+unit+': '+(items||scope),'التقنيات: '+tech,'سبب الاختيار: '+(ai.type===i&&ai.reason||reasons[i]),'بديل للمقارنة: '+guide[alternatives[i]][0]+' — '+reasons[alternatives[i]],'توزيع تقريبي للأيام خارج جداول الدليل',breakdown,'المدة لمحتوى جاهز بلغة واحدة. اللغات الإضافية والتكاملات الخاصة تحتاج مراجعة.'].join('\n')
+ $('answer').textContent=['الصفحات: '+(pages||pageRange)+'   •   '+unit+': '+(items||scope),'التقنيات: '+tech,'سبب الاختيار: '+(ai.type===i&&ai.reason||reasons[i]),'بديل للمقارنة: '+platforms[alt]+' — '+reasons[alt],'توزيع تقريبي للأيام خارج جداول الدليل',breakdown,'المدة لمحتوى جاهز بلغة واحدة. اللغات الإضافية والتكاملات الخاصة تحتاج مراجعة.'].join('\n')
+ colorize('title','answer')
  report=['NasharHub',...['title','days','answer','source'].map(id=>$(id).textContent)].join('\n')
  $('share').href='https://wa.me/?text='+encodeURIComponent(report)
  if([0,1,3,4].includes(i))$('platform').textContent=guide[i][0]
+ colorize('platform')
  $('output').hidden=false
 }
 function renderHistory(){
  $('list').textContent=records.length?'':'لا توجد تقديرات محفوظة.'
  records.forEach(record=>{
  const button=document.createElement('button')
- button.textContent=record.title+' · '+record.date
- button.onclick=()=>restore(record)
+ button.textContent=record.title+' · '+new Date(record.modified).toLocaleDateString('ar-EG')
+ button.onclick=()=>loadChat(record.conversationId)
  $('list').append(button)
  })
+ if(more){const next=document.createElement('button');next.textContent='عرض المزيد';next.onclick=()=>refreshHistory(records.length).catch(e=>notice(e.message));$('list').append(next)}
 }
-$('remember').onclick=()=>{
- const record={title:$('title').textContent,date:new Date().toLocaleDateString('ar-EG')}
- Object.assign(record,snapshot())
- records=[record,...records.filter(r=>r.conversationId!==conversationId)].slice(0,50)
- localStorage.setItem(historyKey,JSON.stringify(records));renderHistory()
- $('remember').textContent='تم الحفظ'
- setTimeout(()=>$('remember').textContent='حفظ التقدير',1800)
-}
+$('history').ontoggle=()=>{if($('history').open)refreshHistory().catch(e=>notice(e.message))}
+$('remember').onclick=persist
 $('copy').onclick=async()=>{await navigator.clipboard.writeText(report);$('copy').textContent='تم النسخ';setTimeout(()=>$('copy').textContent='نسخ',1800)}
 $('pdf').onclick=()=>window.print()
 </script></html>
