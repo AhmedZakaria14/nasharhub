@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>تقدير المشاريع | NasharHub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#e0efff,transparent 65%),#f5f8fc;color:#102844;font:16px/1.65 'IBM Plex Sans Arabic',Arial;min-height:100vh}
+main{width:min(990px,94%);margin:auto;padding-bottom:55px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:22px 0;border-bottom:1px solid #cbdceb}b[dir]{font:bold 27px Arial;color:#101c2b}span,small{color:#1565b6}h1{font-size:clamp(26px,4vw,40px);line-height:1.35;margin:20px 0 10px}h2,p{margin:7px 0}p{white-space:pre-line}section,details,form{padding:clamp(16px,3vw,30px);background:white;border:1px solid #d8e4ef;border-radius:19px;margin-top:17px;box-shadow:0 10px 34px #17395d08}
+input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px;border:1px solid #c7d8e9;color:inherit;background:white;max-width:100%}input,textarea,select{width:100%;margin:5px 0 12px}textarea{resize:vertical;min-height:115px;font-size:18px}button,a,summary{cursor:pointer;font-weight:500;text-decoration:none}button:hover,a:hover{background:#e5f2ff}button.primary{color:white;background:#1164bc;border-color:#1164bc}button:disabled{opacity:.55}label{display:block;flex:1;min-width:110px}form{max-width:445px;margin:8vh auto 0}form button{width:100%;margin:6px 0}#output{border-top:4px solid #196cc2}#days{font-weight:bold;font-size:32px;color:#075bb1}#status{color:#934511;text-align:center}#list button{display:block;width:100%;text-align:right;margin-top:8px}summary{color:#14589b}#answer{line-height:1.95;margin:14px 0}small{display:block} [hidden]{display:none!important}
+@media(max-width:600px){.row>*{flex:auto}.row label{width:44%}nav button{font-size:14px;padding:8px}header{padding:13px 0}input,select{padding:10px 6px}}
+@media print{body{background:white}main>*:not(header,#desk),#desk>*:not(#output),nav,.row{display:none}section{box-shadow:none}}
+</style>
+<main>
+<header><b dir="ltr">Nashar<span>Hub</span></b><nav hidden id="nav"><button id="archive">تقديراتي</button><button id="settings" hidden>الإدارة</button><button id="logout">خروج</button></nav></header>
+<p id="status" role="status"></p>
+<form id="login"><small>مساحة فريق ناشر هب</small><h1>تسجيل الدخول</h1><label>بريد العمل<input type="email" dir="ltr" id="email" autocomplete="username" required></label><label>كلمة المرور<input type="password" id="password" dir="ltr" autocomplete="current-password" required></label><button class="primary">دخول الفريق</button><button type="button" id="google">الدخول بحساب Google</button></form>
+<div id="desk" hidden>
+<details id="history"><summary>السجل على هذا الجهاز</summary><div id="list"></div></details>
+<details id="admin" hidden><summary>إدارة أعضاء الفريق ومدد التنفيذ</summary>
+<label>حسابات Google المسموح لها بالدخول، بريد في كل سطر<textarea dir="ltr" id="emails"></textarea></label>
+<select id="rule" aria-label="نوع المشروع والحجم"></select><div class="row"><label>من يوم<input type="number" min="1" max="365" id="low"></label><label>إلى يوم<input type="number" min="1" max="365" id="high"></label></div>
+<button id="save" class="primary">حفظ التغييرات</button> <button id="reset">استعادة مدة الدليل</button></details>
+<h1>إيه تفاصيل المشروع؟</h1>
+<section>
+<label>وصف طلب العميل<textarea id="brief" maxlength="1500" placeholder="مثال — متجر ملابس على Shopify فيه ٨ صفحات و٨٠ منتج، مع مقاسات وألوان"></textarea></label>
+<div class="row"><input id="client" placeholder="اسم العميل للحفظ فقط" aria-label="اسم العميل" style="flex:2;min-width:155px;margin:0"><button id="analyze" class="primary">تحليل المتطلبات ←</button></div>
+</section>
+<section id="fields" hidden>
+<small id="mode"></small>
+<label>نوع المشروع<select id="kind"></select></label>
+<div class="row"><label>عدد الصفحات<input id="pages" type="number" min="1" inputmode="numeric"></label><label id="count"><span id="unit"></span><input id="items" type="number" min="1" inputmode="numeric"></label><label>الحجم<select id="size"><option value="">تلقائي</option><option value="0">صغير</option><option value="1">متوسط</option><option value="2">كبير</option></select></label></div>
+<p id="question"></p></section>
+<section id="output" hidden aria-live="polite"><small id="source"></small><h2 id="title"></h2><div id="days"></div><p id="answer"></p>
+<div class="row"><button class="primary" id="remember">حفظ التقدير</button><button id="copy">نسخ</button><a id="share" target="_blank" rel="noopener">واتساب</a><button id="pdf">طباعة / PDF</button></div></section>
+</div>
+</main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,onAuthStateChanged,signOut,browserSessionPersistence,setPersistence} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'
+const auth=getAuth(initializeApp({
+  "projectId": "misr-suuq",
+  "appId": "1:198547802462:web:029d7feb102315a68da7cf",
+  "apiKey": "AIzaSyBoT-6XCctNmIp33T62h8Ejkzb9U_37k14",
+  "authDomain": "misr-suuq.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-df6dfa57-3962-4f04-9e26-ab336b157472",
+  "storageBucket": "misr-suuq.firebasestorage.app",
+  "messagingSenderId": "198547802462",
+  "measurementId": ""
+}))
+await setPersistence(auth,browserSessionPersistence)
+const $=id=>document.getElementById(id)
+const notice=text=>$('status').textContent=text
+let guide,times,ai={},historyKey,report,records=[]
+const sizes=['صغير','متوسط','كبير']
+async function api(action,body={}){
+ const token=await auth.currentUser.getIdToken()
+ const res=await fetch('https://nasharhub-estimator.azeco77.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body}),signal:AbortSignal.timeout(16000)})
+ if([401,403].includes(res.status)){
+ await signOut(auth)
+ throw Error('الدخول متاح لحسابات الفريق الموثقة والمصرح بها فقط.')
+ }
+ if(!res.ok)throw Error('تعذر تنفيذ الطلب. راجع البيانات والاتصال.')
+ return res.json()
+}
+const failed=e=>notice('تعذر تسجيل الدخول. '+e.code)
+$('login').onsubmit=e=>{e.preventDefault();signInWithEmailAndPassword(auth,$('email').value,$('password').value).catch(failed)}
+$('google').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(failed)
+$('logout').onclick=()=>signOut(auth).then(()=>location.reload())
+onAuthStateChanged(auth,async user=>{
+ $('desk').hidden=$('nav').hidden=true
+ $('login').hidden=!!user
+ if(!user)return
+ try{
+ notice('جاري التحقق من عضوية الفريق…')
+ const data=await api('open')
+ if(user!==auth.currentUser)return
+ guide=data.guide;times=data.times
+ historyKey='estimates:'+user.uid
+ records=JSON.parse(localStorage.getItem(historyKey)||'[]')
+ renderHistory()
+ $('kind').replaceChildren(new Option('اختر نوع المشروع',''))
+ $('rule').replaceChildren()
+ guide.forEach(([name],i)=>{
+ $('kind').add(new Option(name,i))
+ sizes.forEach((size,j)=>$('rule').add(new Option(name+' · '+size,i+'-'+j)))
+ })
+ $('admin').hidden=$('settings').hidden=!data.admin
+ $('emails').value=data.team.join('\n')
+ loadRule()
+ $('desk').hidden=$('nav').hidden=false
+ $('login').reset()
+ notice('')
+ }catch(e){notice(e.message);await signOut(auth)}
+})
+for(const [button,id] of [['settings','admin'],['archive','history']])$(button).onclick=()=>{$(id).open=!$(id).open;$(id).scrollIntoView({block:'nearest'})}
+function loadRule(reset=false){
+ const key=$('rule').value,[i,j]=key.split('-')
+ const range=(!reset&&times[key])||guide[i][2][j].slice(3,5)
+ $('low').value=range[0];$('high').value=range[1]
+}
+$('rule').onchange=()=>loadRule()
+$('reset').onclick=()=>loadRule(true)
+$('save').onclick=async()=>{
+ try{
+ const team=$('emails').value.toLowerCase().split(/[\s,،]+/).filter(Boolean)
+ const key=$('rule').value,[i,j]=key.split('-')
+ const next={...times,[key]:[+$('low').value,+$('high').value]}
+ if(String(next[key])===String(guide[i][2][j].slice(3,5)))delete next[key]
+ times=(await api('save',{team,times:next})).times
+ if(!$('fields').hidden)calculate()
+ notice('تم حفظ الصلاحيات والمدد.')
+ }catch(e){notice(e.message)}
+}
+const patterns=[/landing|هبوط/,/custom|برمجة خاصة|تعريفي/,/wordpress|وورد\s*بريس/,/كتالوج|دليل عقار|عرض عقار/,/حجز|حجوز|مواعيد/,/woo|ووكومرس/,/سلة|salla/,/shopify|شوبيفاي/,/easy orders|ايزي اوردر/,/إعادة تصميم|تطوير واجه/,/تسريع|تحسين سرعة/]
+const reasons=['عرض واحد ونموذج تواصل','تحكم كامل في تصميم الصفحات','إدارة المحتوى من لوحة جاهزة','البحث والتصفية بين العناصر','تنظيم المواعيد والفروع','متجر قابل للتخصيص على ووردبريس','إدارة المنتجات والشحن عبر سلة','إدارة المخزون والمقاسات على منصة مستضافة','طلب مباشر لمنتجات محدودة','تطوير الواجهة القائمة','تحسين زمن تحميل الصفحات']
+const alternatives=[2,2,1,2,1,7,7,5,6,1,9]
+const positive=n=>Number.isInteger(+n)&&+n>0?+n:''
+$('brief').oninput=()=>{$('fields').hidden=$('output').hidden=true}
+$('analyze').onclick=async()=>{
+ const text=$('brief').value.trim().toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+ if(!text)return notice('اكتب متطلبات المشروع أولًا.')
+ notice('جاري تحليل المتطلبات…')
+ $('analyze').disabled=$('brief').disabled=true
+ try{
+ ai=await api('ai',{text:text.replace(/\S+@\S+|\+?\d[\d -]{8,}/g,'…')}).catch(()=>({}))
+ if(!auth.currentUser)return
+ const match=[10,9,8,7,5,6,0,4,3,2,1].find(i=>patterns[i].test(text))
+ const type=match??(Number.isInteger(ai.type)&&guide[ai.type]?ai.type:/متجر|منتج/.test(text)?7:'')
+ $('mode').textContent=ai.reason?'تحليل Workers AI · راجع الأرقام المستخرجة':'تقدير محلي من دليل NasharHub'
+ $('kind').value=type
+ $('pages').value=type===0?1:positive(text.match(/(\d+)\s*(?:صفح|pages?)/)?.[1])||positive(ai.pages)
+ $('items').value=positive(text.match(/(\d+)\s*(?:منتج|فروع|فرع|أقسام|اقسام|عنصر|products?)/)?.[1])||positive(ai.items)
+ $('size').value=''
+ $('fields').hidden=false
+ calculate()
+ notice('')
+ $('fields').scrollIntoView({behavior:'smooth',block:'start'})
+ }finally{$('analyze').disabled=$('brief').disabled=false}
+}
+$('kind').onchange=()=>{$('items').value=$('size').value='';ai={};calculate()}
+for(const id of ['pages','items','size','client'])$(id).oninput=()=>{if(!$('fields').hidden)calculate()}
+function calculate(){
+ $('output').hidden=true
+ const value=$('kind').value
+ if(!value){$('question').textContent='ما نوع المشروع المطلوب؟';return}
+ const i=+value,[name,unit,rows]=guide[i],hasCount=rows[2][6]>0
+ $('unit').textContent='عدد '+unit
+ $('count').hidden=!hasCount
+ const pages=positive($('pages').value),items=hasCount?positive($('items').value):0
+ const questions=[]
+ if(!pages)questions.push('كام صفحة أو شاشة مطلوبة؟')
+ if(hasCount&&!items)questions.push('ما عدد '+unit+'؟')
+ if(ai.question)questions.push(ai.question)
+ $('question').textContent=questions.join(' ')
+ const index=rows.findIndex(row=>row[5]>=pages&&row[6]>=items)
+ const manual=$('size').value
+ if(index<0||manual!==''&&+manual<index){
+ $('question').textContent='الأعداد تتجاوز نطاق الحجم المحدد. راجع الحجم أو اطلب تقديرًا خاصًا.';return
+ }
+ if(manual===''&&(!pages||(hasCount&&!items)))return
+ const j=manual===''?index:+manual,key=i+'-'+j
+ const [pageRange,scope,tech,min,max]=rows[j]
+ const [low,high]=times[key]||[min,max]
+ const phases=['تحليل','تصميم','برمجة الواجهة','الربط والبيانات','اختبار','نشر']
+ function split(n){
+ const days=phases.map(()=>0)
+ const cycle=[2,4,1,3,2,0,2,3,1,5]
+ for(let k=0;k<n;k++)days[cycle[k%10]]++
+ return days
+ }
+ const start=split(low)
+ const breakdown=split(high).map((d,k)=>d?phases[k]+' '+start[k]+'–'+d:'').filter(Boolean).join('  ·  ')
+ $('title').textContent=[$('client').value.trim(),name,sizes[j]].filter(Boolean).join(' • ')
+ $('days').textContent=low+' إلى '+high+' يوم عمل'
+ $('source').textContent=times[key]?'تقدير حسب تعديل الإدارة':'تقدير حسب دليل NasharHub'
+ $('answer').textContent=['الصفحات: '+(pages||pageRange)+'   •   '+unit+': '+(items||scope),'التقنيات: '+tech,'سبب الاختيار: '+(ai.type===i&&ai.reason||reasons[i]),'بديل للمقارنة: '+guide[alternatives[i]][0]+' — '+reasons[alternatives[i]],'توزيع تقريبي للأيام خارج جداول الدليل',breakdown,'المدة لمحتوى جاهز بلغة واحدة. اللغات الإضافية والتكاملات الخاصة تحتاج مراجعة.'].join('\n')
+ report=['NasharHub',...['title','days','answer','source'].map(id=>$(id).textContent)].join('\n')
+ $('share').href='https://wa.me/?text='+encodeURIComponent(report)
+ $('output').hidden=false
+}
+function renderHistory(){
+ $('list').textContent=records.length?'':'لا توجد تقديرات محفوظة.'
+ records.forEach(record=>{
+ const button=document.createElement('button')
+ button.textContent=record.title+' · '+record.date
+ button.onclick=()=>{
+ $('brief').value=record.brief
+ for(const id of ['kind','pages','items','size','client'])$(id).value=record[id]
+ ai={};$('mode').textContent='إعادة حساب بالمدد الحالية'
+ $('fields').hidden=false;$('history').open=false;calculate()
+ }
+ $('list').append(button)
+ })
+}
+$('remember').onclick=()=>{
+ const record={title:$('title').textContent,date:new Date().toLocaleDateString('ar-EG')}
+ for(const id of ['brief','kind','pages','items','size','client'])record[id]=$(id).value
+ records=[record,...records].slice(0,50)
+ localStorage.setItem(historyKey,JSON.stringify(records));renderHistory()
+ $('remember').textContent='تم الحفظ'
+ setTimeout(()=>$('remember').textContent='حفظ التقدير',1800)
+}
+$('copy').onclick=async()=>{await navigator.clipboard.writeText(report);$('copy').textContent='تم النسخ';setTimeout(()=>$('copy').textContent='نسخ',1800)}
+$('pdf').onclick=()=>window.print()
+</script></html>
