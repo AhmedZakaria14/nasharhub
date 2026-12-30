@@ -319,11 +319,17 @@ function nextQuestion(){
  return 'تقدر تعدّل أي رقم أو تضيف متطلبات تانية هنا.'
 }
 function numbers(text){
+ const labels={pages:'صفحات|صفحه|صفحة|شاشات|pages?',list:'عقارات|وحدات|عناصر|شقق|listings',shop:'منتجات|اصناف|قطع|products?',booking:'فروع|branches',landing:'اقسام|sections?'}
+ for(const label of Object.values(labels)){
+ const pattern=new RegExp('(?:عدد\\s*)?(?:ال)?('+label+')\\s*(?:(?:هيبقى|هيبقي|هيكون|خليهم|بقوا|بقى|زاد|بقت|وصل|بقي|صار|من|الى|لـ?|بدل|يبقى|تكون|يكون|:|=)\\s*){1,3}(\\d+)(?:\\s*(?:الى|لـ?)\\s*(\\d+))?','g')
+ text=text.replace(pattern,(_,field,n,end)=>(end||n)+' '+field)
+ }
+ text=text.replace(/عدد\s+(ال)?(منتجات|عقارات|فروع|صفحات|اقسام)\s+(\d+)/g,'$3 $2')
  const last=regex=>positive([...text.matchAll(regex)].at(-1)?.[1])
  const count={}
  count.pages=last(/(\d+)\s*(?:صفح|شاش|pages?)/g)
  count.list=last(/(\d+)\s*(?:عقار|وحد|عنصر|اعلان|شقق|properties|listings)/g)
- count.shop=last(/(\d+)\s*(?:منتج|صنف|قطعه|products?)/g)
+ count.shop=last(/(\d+)\s*(?:منتج|اصناف|صنف|قطعه|products?)/g)
  count.booking=last(/(\d+)\s*(?:فرع|فروع|branches)/g)
  count.landing=last(/(\d+)\s*(?:اقسام|قسم|sections?)/g)
  if(/فرع واحد|فرع بس|^فرع$/.test(text))count.booking=1
@@ -418,12 +424,14 @@ function calculate(){
  $('question').textContent=ai.question||'وضّح المطلوب من الزائر أو اختار نوع المشروع يدويًا.'
  return
  }
- const i=+value,[name,unit,rows]=guide[i],hasCount=rows[2][6]>0
+ const i=+value,[name,field,rows]=guide[i],hasCount=rows[2][6]>0
+ const unit=i===4?'الفروع':field
  const selected=ai.type===i
  $('certainty').textContent=selected&&!ai.tentative?'المنصة المقترحة':'ترشيح مبدئي'
  $('platform').textContent=platforms[i]
  const alt=selected&&ai.alt!==undefined?ai.alt:alternatives[i]
- $('choice').textContent='البديل • '+platforms[alt]+' — '+reasons[alt]
+ const alternative=({3:'WordPress مع إضافة للفلترة وإدارة الوحدات',4:'WordPress مع إضافة حجز وتقويم متاح',9:'تخصيص القالب الحالي بدل بناء واجهة جديدة',10:'تحسين التخزين المؤقت وضغط ملفات الموقع'})[i]||platforms[alt]+' — '+reasons[alt]
+ $('choice').textContent='البديل • '+alternative
  $('why').textContent=selected&&ai.reason||reasons[i]
  $('clarify').textContent=selected&&ai.question||((ai.tentative||!ai.provider)?prompts[i]:'')
  $('unit').textContent=unit.startsWith('عدد')?'عدد العقارات أو العناصر':'عدد '+unit
@@ -456,7 +464,7 @@ function calculate(){
  $('title').textContent=[$('client').value.trim(),name,sizes[j]].filter(Boolean).join(' • ')
  $('days').textContent=low+' إلى '+high+' يوم عمل'
  $('source').textContent=times[key]?'تقدير حسب تعديل الإدارة':'تقدير حسب دليل NasharHub'
- $('answer').textContent=['الصفحات: '+(pages||pageRange)+'   •   '+unit+': '+(items||scope),'التقنيات: '+tech,'سبب الاختيار: '+(ai.type===i&&ai.reason||reasons[i]),'بديل للمقارنة: '+platforms[alt]+' — '+reasons[alt],'توزيع تقريبي للأيام خارج جداول الدليل',breakdown,'المدة لمحتوى جاهز بلغة واحدة. اللغات الإضافية والتكاملات الخاصة تحتاج مراجعة.'].join('\n')
+ $('answer').textContent=['الصفحات: '+(pages||pageRange)+'   •   '+unit+': '+(items||scope),'التقنيات: '+tech,'سبب الاختيار: '+(ai.type===i&&ai.reason||reasons[i]),'بديل للمقارنة: '+alternative,'توزيع تقريبي للأيام خارج جداول الدليل',breakdown,'المدة لمحتوى جاهز بلغة واحدة. اللغات الإضافية والتكاملات الخاصة تحتاج مراجعة.'].join('\n')
  colorize('title','answer')
  report=['NasharHub',...['title','days','answer','source'].map(id=>$(id).textContent)].join('\n')
  $('share').href='https://wa.me/?text='+encodeURIComponent(report)
