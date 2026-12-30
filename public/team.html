@@ -191,18 +191,18 @@ function extendedType(text,previous,result){
  return -1
 }
 const extras=[
- [/دردش|شات|رسايل|رسائل|محادثات/, 'رسائل فورية',8,15,'WebSockets'],
+ [/دردش|(?:^|\s)و?(?:ال)?شات(?=$|[\s،.!؟])|رسايل|رسائل|محادثات/, 'رسائل فورية',8,15,'WebSockets'],
  [/فيديو|ريلز|reels/, 'فيديو',12,22,'FFmpeg'],
  [/بث مباشر|لايف/, 'بث مباشر',18,35,'WebRTC'],
- [/مجموعات|جروبات/, 'مجموعات',6,11,'PostgreSQL'],
- [/دفع اونلاين|بواب[ةه] دفع|اشتراكات مدفوع/, 'مدفوعات',6,12,'API'],
+ [/مجموعات|جروبات/, 'مجموعات',6,11,'صلاحيات المجموعات'],
+ [/دفع اونلاين|بواب[ةه] دفع|اشتراكات مدفوع/, 'مدفوعات',6,12,'Payment API'],
  [/لغتين|انجليزي|انجليزى|متعدد اللغات/, 'لغات متعددة',4,8,'i18n'],
  [/توصيات|خوارزمي/, 'توصيات',12,24,'Python'],
  [/تطبيق موبايل|تطبيق جوال|اندرويد/, 'تطبيق مرافق',30,60,'React Native']]
 function applyExtras(previous,text,i){
  const active=new Set(previous||[])
  for(const [pattern,label] of extras){
- for(const clause of text.split(/،|,| لكن | وعايز | واضيف | وضيف | وبدل ما /)){
+ for(const clause of text.split(/[،,.;؛]| لكن | و?(?=خلي|سيب|احتفظ|عايز|اضيف|ضيف|زود|شيل|الغ[يى]|احذف|استبعد|بلاش|بدون|من غير|مش عايز)/)){
  if(!pattern.test(clause))continue
  if(/بدون|الغ[يى]|الغاء|لغينا|شيل|مش عايز|بلاش|من غير|احذف|استبعد/.test(clause))active.delete(label)
  else active.add(label)
@@ -237,9 +237,8 @@ function compareOptions(i,j,pages,items,tech,low,high){
  if(p){
  name='Custom Code • '+p[0]
  second=p[6]
- otherTech=second+(/WordPress|Moodle|Laravel/.test(second)?' وPHP وMySQL':' وPostgreSQL')
- if(/Moodle|PeerTube|Discourse|Matrix|Element|Metabase|Open WebUI|Django/.test(second))otherTech=second+' وPostgreSQL'
- if(/ERPNext/.test(second))otherTech='ERPNext وPython وMariaDB'
+ const altStacks=['PHP وMySQL','PHP وMySQL','PHP وPostgreSQL','Node.js وPostgreSQL وFFmpeg','PHP وMySQL','PHP وPostgreSQL وPostGIS','PHP وMySQL','PHP وMySQL','PHP وMySQL','Python وMariaDB','Matrix وPostgreSQL','Ruby وPostgreSQL وRedis','PHP وPostgreSQL','Python وPostgreSQL','PHP وMySQL','PHP وMySQL','Python وPostgreSQL','PHP وMySQL','Java وPostgreSQL','Python وPostgreSQL']
+ otherTech=altStacks[i-11]
  const multiplier=[1,1.6,2.4][j]
  otherRange=p[7].split(',').map(n=>Math.ceil(n*multiplier))
  benefits=[p[8],p[9]];otherPros=['تجهيز أسرع عبر '+p[10],p[11]]
@@ -449,7 +448,7 @@ function numbers(text){
  const pattern=new RegExp('(?:عدد\\s*)?(?:ال)?('+label+')\\s*(?:(?:هيبقى|هيبقي|هيكون|خليهم|بقوا|بقى|زاد|بقت|وصل|بقي|صار|من|الى|لـ?|بدل|يبقى|تكون|يكون|:|=)\\s*){1,3}(\\d+)(?:\\s*(?:الى|لـ?)\\s*(\\d+))?','g')
  text=text.replace(pattern,(_,field,n,end)=>(end||n)+' '+field)
  }
- text=text.replace(/عدد\s+(ال)?(منتجات|عقارات|فروع|صفحات|اقسام)\s+(\d+)/g,'$3 $2')
+ text=text.replace(/عدد\s+(ال)?(منتجات|عقارات|فروع|صفحات|شاشات|اقسام)\s+(\d+)/g,'$3 $2')
  const last=regex=>positive([...text.matchAll(regex)].at(-1)?.[1])
  const count={}
  count.pages=last(/(\d+)\s*(?:صفح|شاش|pages?)/g)
@@ -483,6 +482,10 @@ $('analyze').onclick=async()=>{
  const text=normalize(original)
  const prev=$('kind').value, oldFamily=family(prev)
  const counts=numbers(text)
+ if(Number(prev)>=11&&!counts.pages){
+ const newSize=text.match(/(?:زودها|خليها|خليهم|نزلها|قللها)\s*(?:لـ?|الى)?\s*(\d+)(?:\s*$|\s+و)/)
+ if(newSize)counts.pages=positive(newSize[1])
+ }
  const bare=positive(text.replace(/^(?:خليهم|خليها|قصدي|لا)\s*/,'').replace(/^واحد[هة]?$/,'1').replace(/^اتنين$/,'2'))
  if(bare&&!pending&&!$('pages').value)counts.pages=bare
  if(bare&&pending)counts[pending==='pages'?'pages':oldFamily]=bare
@@ -539,13 +542,13 @@ $('analyze').onclick=async()=>{
  const change=type>=11?(ai.features||[]).filter(f=>!oldFeatures.includes(f)).map(f=>'إضافة '+f).concat(oldFeatures.filter(f=>!ai.features.includes(f)).map(f=>'حذف '+f)).join('، '):''
  const repeat=turns.some(t=>t.ask===ask)
  if(repeat||!ask.endsWith('؟'))ask=''
- if(!ask&&pending)ask=pending==='pages'?'محتاج عدد الشاشات عشان أحدد حجم التنفيذ.':'اكتب '+$('unit').textContent+' عشان يكتمل الحساب.'
+ if(!repeat&&!ask&&pending)ask=pending==='pages'?'محتاج عدد الشاشات عشان أحدد حجم التنفيذ.':'اكتب '+$('unit').textContent+' عشان يكتمل الحساب.'
  if(old?.reply.endsWith(ask)&&ask)ask=''
  const detail=type===''?'':(!old||changed?[summary,estimate,$('choice').textContent].filter(Boolean).join(' • '):[change,estimate!==old.estimate?estimate:''].filter(Boolean).join(' • '))
  let reply=[detail,ask].filter(Boolean).join('\n')
  if(!reply)reply=estimate?'المعطيات الحالية ضمن نفس نطاق التنفيذ.':'وضّح أهم وظيفة في المشروع عشان أقدر أحدد الحل.'
  if(/ليه|لماذا|الفرق|قارن|مقارنه|مقارنة/.test(text)&&!$('output').hidden)reply=$('basis').textContent
- if(old?.reply===reply)reply='التقدير الحالي ثابت. '+(estimate||$('question').textContent)
+ if(old?.reply===reply)reply=$('output').hidden?'ممكن توضح المطلوب بمثال؟':$('choice').textContent+' • '+$('days').textContent
  
  turns.push({text:original,reply,estimate,ask:ask.endsWith('؟')?ask:''})
  bubble(reply)
