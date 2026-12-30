@@ -15,7 +15,12 @@ input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px
 <header><b dir="ltr">Nashar<span>Hub</span></b><nav hidden id="nav"><button id="archive">تقديراتي</button><button id="settings" hidden>الإدارة</button><button id="logout">خروج</button></nav></header>
 <p id="status" role="status"></p>
 <form id="login"><small>مساحة فريق ناشر هب</small><h1>تسجيل الدخول</h1><label>بريد العمل<input type="email" dir="ltr" id="email" autocomplete="username" required></label><label>كلمة المرور<input type="password" id="password" dir="ltr" autocomplete="current-password" required></label><button class="primary">دخول الفريق</button></form>
-<div id="desk" hidden>
+<div id="desk" hidden><section id="quota" aria-label="استهلاك حساب Cloudflare اليومي">
+<div class="row" style="justify-content:space-between"><strong>حصة الذكاء الاصطناعي اليومية</strong><button id="syncUsage">تحديث الآن</button></div>
+<div id="numbers" hidden><div class="row" style="justify-content:space-between"><b id="used"></b><b id="remaining"></b></div>
+<progress id="bar" aria-label="نسبة الاستهلاك" max="100" style="width:100%;accent-color:#136abe;height:14px"></progress>
+<div id="stats"></div></div><small id="stamp" role="status">جاري قراءة استهلاك Cloudflare…</small>
+</section>
 <details><summary>تغيير كلمة المرور</summary><input id="newPass" type="password" autocomplete="new-password" placeholder="كلمة مرور جديدة من 12 حرفًا على الأقل"><button id="change">تغيير كلمة المرور</button></details><details id="history"><summary>السجل على هذا الجهاز</summary><div id="list"></div></details>
 <details id="admin" hidden><summary>إدارة أعضاء الفريق ومدد التنفيذ</summary>
 <label>بريد أعضاء الفريق المسجلين في Supabase المسموح لها بالدخول، بريد في كل سطر<textarea dir="ltr" id="emails"></textarea></label>
@@ -59,7 +64,7 @@ const sizes=['صغير','متوسط','كبير']
 async function api(action,body={}){
  const token=session.access_token
  const res=await fetch('https://nasharhub-estimator.azeco77.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body}),signal:AbortSignal.timeout(35000)})
- if([401,403].includes(res.status)){
+ if(action!=='usage'&&[401,403].includes(res.status)){
  await signOut()
  throw Error('الدخول متاح لحسابات الفريق الموثقة والمصرح بها فقط.')
  }
@@ -75,6 +80,35 @@ $('login').onsubmit=async event=>{
  await openDesk(session.user)
  }catch(e){notice(e.message)}
 }
+let reading=false, usageDay=''
+async function syncUsage(){
+ if(reading||!session||document.hidden||$('desk').hidden)return
+ reading=true
+ const account=session
+ $('syncUsage').disabled=true
+ const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2})
+ try{
+ const u=await api('usage')
+ if(session!==account||!Number.isFinite(u.used)||!u.limit)throw Error()
+ const percentage=u.used/u.limit*100
+ $('used').textContent='المستهلك '+fmt(u.used)+' من '+fmt(u.limit)+' Neurons'
+ $('remaining').textContent='المتبقي '+fmt(Math.max(0,u.limit-u.used))
+ $('bar').value=Math.min(100,percentage)
+ $('stats').textContent=fmt(percentage)+'% من حصة الحساب • '+fmt(u.requests)+' طلب • اليوم حسب UTC'
+ $('stamp').textContent='آخر قراءة من Cloudflare '+new Date(u.checked).toLocaleTimeString('ar-EG')+' • تحديث كل دقيقة، وقد يتأخر تسجيل الطلبات'
+ usageDay=u.day
+ $('numbers').hidden=false
+ }catch{
+ if(usageDay!==new Date().toISOString().slice(0,10))$('numbers').hidden=true
+ $('stamp').textContent=$('numbers').hidden?'تعذّر جلب الاستهلاك من Cloudflare':'تعذّر التحديث • '+$('stamp').textContent.replace(/^تعذّر التحديث • /,'')
+ }finally{
+ reading=false
+ $('syncUsage').disabled=false
+ }
+}
+$('syncUsage').onclick=syncUsage
+setInterval(syncUsage,60000)
+document.addEventListener('visibilitychange',syncUsage)
 async function openDesk(user){
  $('desk').hidden=$('nav').hidden=true
  $('login').hidden=!!user
@@ -98,6 +132,7 @@ async function openDesk(user){
  $('emails').value=data.team.join('\n')
  loadRule()
  $('desk').hidden=$('nav').hidden=false
+ syncUsage()
  restore(JSON.parse(sessionStorage.getItem(historyKey+':chat')||'{}'))
  $('login').reset()
  notice('')
@@ -242,6 +277,7 @@ $('analyze').onclick=async()=>{
  const clipped=context.length>9500?context.slice(0,1500)+'\n…\n'+context.slice(-7900):context
  const fresh=numeric?null:await api('ai',{text:clipped.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\S+@\S+|\+?\d[\d -]{8,}/g,'…')}).catch(()=>({}))
  if(!session)return
+ if(!numeric){syncUsage();setTimeout(syncUsage,15000)}
  let type=numeric?Number(prev):fresh.provider&&guide[fresh.type]?fresh.type:infer(text)
  if(turns.length&&/عرض الخدمات بس|عرض المنيو بس|تعريفي بس/.test(text))type=2
  if(turns.length&&/حجز فوري|يحجز بنفسه|حجز مؤكد|مواعيد متاحة/.test(text)&&!/بدون|مش عايز/.test(text))type=4
