@@ -14,11 +14,11 @@ input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px
 <main>
 <header><b dir="ltr">Nashar<span>Hub</span></b><nav hidden id="nav"><button id="archive">تقديراتي</button><button id="settings" hidden>الإدارة</button><button id="logout">خروج</button></nav></header>
 <p id="status" role="status"></p>
-<form id="login"><small>مساحة فريق ناشر هب</small><h1>تسجيل الدخول</h1><label>بريد العمل<input type="email" dir="ltr" id="email" autocomplete="username" required></label><label>كلمة المرور<input type="password" id="password" dir="ltr" autocomplete="current-password" required></label><button class="primary">دخول الفريق</button><button type="button" id="google">الدخول بحساب Google</button></form>
+<form id="login"><small>مساحة فريق ناشر هب</small><h1>تسجيل الدخول</h1><label>بريد العمل<input type="email" dir="ltr" id="email" autocomplete="username" required></label><label>كلمة المرور<input type="password" id="password" dir="ltr" autocomplete="current-password" required></label><button class="primary">دخول الفريق</button></form>
 <div id="desk" hidden>
-<details id="history"><summary>السجل على هذا الجهاز</summary><div id="list"></div></details>
+<details><summary>تغيير كلمة المرور</summary><input id="newPass" type="password" autocomplete="new-password" placeholder="كلمة مرور جديدة من 12 حرفًا على الأقل"><button id="change">تغيير كلمة المرور</button></details><details id="history"><summary>السجل على هذا الجهاز</summary><div id="list"></div></details>
 <details id="admin" hidden><summary>إدارة أعضاء الفريق ومدد التنفيذ</summary>
-<label>حسابات Google المسموح لها بالدخول، بريد في كل سطر<textarea dir="ltr" id="emails"></textarea></label>
+<label>بريد أعضاء الفريق المسجلين في Supabase المسموح لها بالدخول، بريد في كل سطر<textarea dir="ltr" id="emails"></textarea></label>
 <select id="rule" aria-label="نوع المشروع والحجم"></select><div class="row"><label>من يوم<input type="number" min="1" max="365" id="low"></label><label>إلى يوم<input type="number" min="1" max="365" id="high"></label></div>
 <button id="save" class="primary">حفظ التغييرات</button> <button id="reset">استعادة مدة الدليل</button></details>
 <h1>إيه تفاصيل المشروع؟</h1>
@@ -36,47 +36,55 @@ input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px
 </div>
 </main>
 <script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,onAuthStateChanged,signOut,browserSessionPersistence,setPersistence} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'
-const auth=getAuth(initializeApp({
-  "projectId": "misr-suuq",
-  "appId": "1:198547802462:web:029d7feb102315a68da7cf",
-  "apiKey": "AIzaSyBoT-6XCctNmIp33T62h8Ejkzb9U_37k14",
-  "authDomain": "misr-suuq.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-df6dfa57-3962-4f04-9e26-ab336b157472",
-  "storageBucket": "misr-suuq.firebasestorage.app",
-  "messagingSenderId": "198547802462",
-  "measurementId": ""
-}))
-await setPersistence(auth,browserSessionPersistence)
+const base='https://nylrxfzqorjpdcieskxs.supabase.co/auth/v1'
+const apikey='sb_publishable_tEoR5mxe25SATeY0E4krdA_XH51zBlf'
+let session
+async function authRequest(path,body,method='POST'){
+ const headers={apikey,'Content-Type':'application/json'}
+ if(session)headers.Authorization='Bearer '+session.access_token
+ const res=await fetch(base+path,{method,headers,body:JSON.stringify(body)})
+ if(!res.ok)throw Error('راجع بريد العمل وكلمة المرور أو تواصل مع الإدارة.')
+ return res.status===204?null:res.json()
+}
+async function signOut(){
+ if(session)await authRequest('/logout?scope=local',{}).catch(()=>{})
+ session=null
+ $('desk').hidden=$('nav').hidden=true
+ $('login').hidden=false
+}
 const $=id=>document.getElementById(id)
 const notice=text=>$('status').textContent=text
 let guide,times,ai={},historyKey,report,records=[]
 const sizes=['صغير','متوسط','كبير']
 async function api(action,body={}){
- const token=await auth.currentUser.getIdToken()
+ const token=session.access_token
  const res=await fetch('https://nasharhub-estimator.azeco77.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body}),signal:AbortSignal.timeout(16000)})
  if([401,403].includes(res.status)){
- await signOut(auth)
+ await signOut()
  throw Error('الدخول متاح لحسابات الفريق الموثقة والمصرح بها فقط.')
  }
  if(!res.ok)throw Error('تعذر تنفيذ الطلب. راجع البيانات والاتصال.')
  return res.json()
 }
-const failed=e=>notice('تعذر تسجيل الدخول. '+e.code)
-$('login').onsubmit=e=>{e.preventDefault();signInWithEmailAndPassword(auth,$('email').value,$('password').value).catch(failed)}
-$('google').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(failed)
-$('logout').onclick=()=>signOut(auth).then(()=>location.reload())
-onAuthStateChanged(auth,async user=>{
+$('logout').onclick=()=>signOut().then(()=>location.reload())
+$('login').onsubmit=async event=>{
+ event.preventDefault()
+ notice('جاري تسجيل الدخول…')
+ try{
+ session=await authRequest('/token?grant_type=password',{email:$('email').value.trim(),password:$('password').value})
+ await openDesk(session.user)
+ }catch(e){notice(e.message)}
+}
+async function openDesk(user){
  $('desk').hidden=$('nav').hidden=true
  $('login').hidden=!!user
  if(!user)return
  try{
  notice('جاري التحقق من عضوية الفريق…')
  const data=await api('open')
- if(user!==auth.currentUser)return
+ if(user!==session?.user)return
  guide=data.guide;times=data.times
- historyKey='estimates:'+user.uid
+ historyKey='estimates:'+user.id
  records=JSON.parse(localStorage.getItem(historyKey)||'[]')
  renderHistory()
  $('kind').replaceChildren(new Option('اختر نوع المشروع',''))
@@ -91,9 +99,14 @@ onAuthStateChanged(auth,async user=>{
  $('desk').hidden=$('nav').hidden=false
  $('login').reset()
  notice('')
- }catch(e){notice(e.message);await signOut(auth)}
-})
+ }catch(e){notice(e.message);await signOut()}
+}
 for(const [button,id] of [['settings','admin'],['archive','history']])$(button).onclick=()=>{$(id).open=!$(id).open;$(id).scrollIntoView({block:'nearest'})}
+$('change').onclick=async()=>{
+ const password=$('newPass').value
+ if(password.length<12)return notice('استخدم 12 حرفًا على الأقل.')
+ try{await authRequest('/user',{password},'PUT');$('newPass').value='';notice('تم تغيير كلمة المرور.')}catch{notice('تعذّر تغيير كلمة المرور. سجّل الدخول مجددًا.')}
+}
 function loadRule(reset=false){
  const key=$('rule').value,[i,j]=key.split('-')
  const range=(!reset&&times[key])||guide[i][2][j].slice(3,5)
@@ -112,7 +125,7 @@ $('save').onclick=async()=>{
  notice('تم حفظ الصلاحيات والمدد.')
  }catch(e){notice(e.message)}
 }
-const patterns=[/landing|هبوط/,/custom|برمجة خاصة|تعريفي/,/wordpress|وورد\s*بريس/,/كتالوج|دليل عقار|عرض عقار/,/حجز|حجوز|مواعيد/,/woo|ووكومرس/,/سلة|salla/,/shopify|شوبيفاي/,/easy orders|ايزي اوردر/,/إعادة تصميم|تطوير واجه/,/تسريع|تحسين سرعة/]
+const patterns=[/landing|هبوط/,/custom|برمجة خاصة|تعريفي/,/wordpress|وورد\s*بريس/,/كتالوج|دليل عقار|عرض عقار|عقارات|عقاري/,/حجز|حجوز|مواعيد/,/woo|ووكومرس/,/سلة|salla/,/shopify|شوبيفاي/,/easy orders|ايزي اوردر/,/إعادة تصميم|تطوير واجه/,/تسريع|تحسين سرعة/]
 const reasons=['عرض واحد ونموذج تواصل','تحكم كامل في تصميم الصفحات','إدارة المحتوى من لوحة جاهزة','البحث والتصفية بين العناصر','تنظيم المواعيد والفروع','متجر قابل للتخصيص على ووردبريس','إدارة المنتجات والشحن عبر سلة','إدارة المخزون والمقاسات على منصة مستضافة','طلب مباشر لمنتجات محدودة','تطوير الواجهة القائمة','تحسين زمن تحميل الصفحات']
 const alternatives=[2,2,1,2,1,7,7,5,6,1,9]
 const positive=n=>Number.isInteger(+n)&&+n>0?+n:''
@@ -124,10 +137,10 @@ $('analyze').onclick=async()=>{
  $('analyze').disabled=$('brief').disabled=true
  try{
  ai=await api('ai',{text:text.replace(/\S+@\S+|\+?\d[\d -]{8,}/g,'…')}).catch(()=>({}))
- if(!auth.currentUser)return
+ if(!session)return
  const match=[10,9,8,7,5,6,0,4,3,2,1].find(i=>patterns[i].test(text))
  const type=match??(Number.isInteger(ai.type)&&guide[ai.type]?ai.type:/متجر|منتج/.test(text)?7:'')
- $('mode').textContent=ai.reason?'تحليل Workers AI · راجع الأرقام المستخرجة':'تقدير محلي من دليل NasharHub'
+ $('mode').textContent=ai.provider?'تحليل Workers AI · راجع الأرقام المستخرجة':'تقدير محلي من دليل NasharHub'
  $('kind').value=type
  $('pages').value=type===0?1:positive(text.match(/(\d+)\s*(?:صفح|pages?)/)?.[1])||positive(ai.pages)
  $('items').value=positive(text.match(/(\d+)\s*(?:منتج|فروع|فرع|أقسام|اقسام|عنصر|products?)/)?.[1])||positive(ai.items)
