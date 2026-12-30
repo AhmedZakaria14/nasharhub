@@ -10,7 +10,7 @@ main{width:min(990px,94%);margin:auto;padding-bottom:55px}header,nav,.row{displa
 input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px;border:1px solid #c7d8e9;color:inherit;background:white;max-width:100%}input,textarea,select{width:100%;margin:5px 0 12px}textarea{resize:vertical;min-height:115px;font-size:18px}button,a,summary{cursor:pointer;font-weight:500;text-decoration:none}button:hover,a:hover{background:#e5f2ff}button.primary{color:white;background:#1164bc;border-color:#1164bc}button:disabled{opacity:.55}label{display:block;flex:1;min-width:110px}form{max-width:445px;margin:8vh auto 0}form button{width:100%;margin:6px 0}#output{border-top:4px solid #196cc2}#days{font-weight:bold;font-size:32px;color:#075bb1}#status{color:#934511;text-align:center}#list button{display:block;width:100%;text-align:right;margin-top:8px}summary{color:#14589b}#answer{line-height:1.95;margin:14px 0}small{display:block} [hidden]{display:none!important}
 @media(max-width:600px){.row>*{flex:auto}.row label{width:44%}nav button{font-size:14px;padding:8px}header{padding:13px 0}input,select{padding:10px 6px}}
 @media print{body{background:white}main>*:not(header,#desk),#desk>*:not(#output),nav,.row{display:none}section{box-shadow:none}}
-</style>
+#thread{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}#thread p{width:fit-content;max-width:91%;border-radius:16px;padding:11px 16px;margin:0;overflow-wrap:anywhere;flex:none}.mine{background:#115daf;color:white;align-self:flex-start;border-bottom-right-radius:3px!important}.reply{background:#eef4fb;align-self:flex-end;border-bottom-left-radius:3px!important}#brief{min-height:78px;margin:14px 0 6px}#thread:empty{display:none}#thread:not(:empty){padding-bottom:6px}#analyze{min-width:105px}.chatHead{justify-content:space-between}.chatHead h1{font-size:26px}#fresh{font-size:14px}#clarify,#question{display:none}</style>
 <main>
 <header><b dir="ltr">Nashar<span>Hub</span></b><nav hidden id="nav"><button id="archive">تقديراتي</button><button id="settings" hidden>الإدارة</button><button id="logout">خروج</button></nav></header>
 <p id="status" role="status"></p>
@@ -21,10 +21,10 @@ input,textarea,select,button,a{font:inherit;border-radius:11px;padding:10px 14px
 <label>بريد أعضاء الفريق المسجلين في Supabase المسموح لها بالدخول، بريد في كل سطر<textarea dir="ltr" id="emails"></textarea></label>
 <select id="rule" aria-label="نوع المشروع والحجم"></select><div class="row"><label>من يوم<input type="number" min="1" max="365" id="low"></label><label>إلى يوم<input type="number" min="1" max="365" id="high"></label></div>
 <button id="save" class="primary">حفظ التغييرات</button> <button id="reset">استعادة مدة الدليل</button></details>
-<h1>إيه تفاصيل المشروع؟</h1>
+<div class="row chatHead"><h1>تقدير المشروع</h1><button id="fresh">＋ محادثة جديدة</button></div>
 <section>
-<label>وصف طلب العميل<textarea id="brief" maxlength="1500" placeholder="مثال — متجر ملابس على Shopify فيه ٨ صفحات و٨٠ منتج، مع مقاسات وألوان"></textarea></label>
-<div class="row"><input id="client" placeholder="اسم العميل للحفظ فقط" aria-label="اسم العميل" style="flex:2;min-width:155px;margin:0"><button id="analyze" class="primary">تحليل المتطلبات ←</button></div>
+<div id="thread" role="log" aria-live="polite"></div><label>رسالتك<textarea id="brief" maxlength="1500" placeholder="مثال — متجر ملابس على Shopify فيه ٨ صفحات و٨٠ منتج، مع مقاسات وألوان"></textarea></label>
+<div class="row"><input id="client" placeholder="اسم العميل للحفظ فقط" aria-label="اسم العميل" style="flex:2;min-width:155px;margin:0"><button id="analyze" class="primary">إرسال ←</button></div>
 </section>
 <section id="fields" hidden>
 <small id="mode"></small><div id="suggestion" aria-live="polite" style="background:#eff6ff;border-radius:14px;padding:16px;margin:12px 0"><small id="certainty"></small><h2 id="platform"></h2><p id="why"></p><p id="clarify"></p></div>
@@ -87,6 +87,7 @@ async function openDesk(user){
  historyKey='estimates:'+user.id
  records=JSON.parse(localStorage.getItem(historyKey)||'[]')
  renderHistory()
+
  $('kind').replaceChildren(new Option('اختر نوع المشروع',''))
  $('rule').replaceChildren()
  guide.forEach(([name],i)=>{
@@ -97,6 +98,7 @@ async function openDesk(user){
  $('emails').value=data.team.join('\n')
  loadRule()
  $('desk').hidden=$('nav').hidden=false
+ restore(JSON.parse(sessionStorage.getItem(historyKey+':chat')||'{}'))
  $('login').reset()
  notice('')
  }catch(e){notice(e.message);await signOut()}
@@ -138,29 +140,140 @@ function localType(text){
  return [10,9,8,7,5,6,0,4,3,2,1].find(i=>patterns[i].test(text))??(/متجر|منتج|بيع اونلاين/.test(text)?7:'')
 }
 const positive=n=>Number.isInteger(+n)&&+n>0?+n:''
-$('brief').oninput=()=>{$('fields').hidden=$('output').hidden=true}
+let turns=[], pending='', busy=false, conversationId=''
+const inputs=['kind','pages','items','size','client']
+const normalize=s=>s.toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[أإآ]/g,'ا').trim()
+function bubble(text,own=false){
+ const line=document.createElement('p')
+ line.className=own?'mine':'reply'
+ line.textContent=text
+ $('thread').append(line)
+ $('thread').scrollTop=$('thread').scrollHeight
+}
+function snapshot(){
+ return {turns,pending,ai,conversationId,mode:$('mode').textContent,...Object.fromEntries(inputs.map(id=>[id,$(id).value]))}
+}
+function persist(){
+ if(!historyKey)return
+ try{sessionStorage.setItem(historyKey+':chat',JSON.stringify(snapshot()))}
+ catch{notice('تعذّر حفظ المحادثة على الجهاز.')}
+}
+function restore(record={}){
+ if(busy)return
+ conversationId=record.conversationId||crypto.randomUUID()
+ turns=record.turns||(record.brief?[{text:record.brief,reply:record.title}]:[])
+ ai=record.ai||{}
+ pending=record.pending||''
+ $('thread').replaceChildren()
+ for(const turn of turns){bubble(turn.text,true);bubble(turn.reply)}
+ $('brief').value=''
+ for(const id of inputs)$(id).value=record[id]||''
+ $('mode').textContent=record.mode||'تقدير من الدليل'
+ $('fields').hidden=!turns.length
+ $('output').hidden=true
+ if(turns.length)calculate()
+ $('history').open=false
+ $('brief').placeholder=turns.length?'اكتب ردك أو صحّح أي تفصيلة…':'مثلاً عايز موقع لشركة عقارات فيه بحث وفلاتر'
+ persist()
+}
+$('fresh').onclick=()=>{restore();notice('');$('brief').focus()}
+function nextQuestion(){
+ pending=''
+ const value=$('kind').value
+ if(!value)return $('question').textContent
+ const i=Number(value)
+ 
+ if(!positive($('pages').value)){pending='pages';return 'كام صفحة أو شاشة محتاجين؟'}
+ if(!$('count').hidden&&!positive($('items').value)){
+ pending='items'
+ return ['كام قسم في صفحة الهبوط؟','','','كام عقار أو عنصر هيتعرض؟','الحجز هيكون لكام فرع؟'][i]||'كام منتج هيتضاف للمتجر؟'
+ }
+ if($('output').hidden)return $('question').textContent
+ return 'تقدر تعدّل أي رقم أو تضيف متطلبات تانية هنا.'
+}
+function numbers(text){
+ const last=regex=>positive([...text.matchAll(regex)].at(-1)?.[1])
+ const count={}
+ count.pages=last(/(\d+)\s*(?:صفح|شاش|pages?)/g)
+ count.list=last(/(\d+)\s*(?:عقار|وحد|عنصر|اعلان|شقق|properties|listings)/g)
+ count.shop=last(/(\d+)\s*(?:منتج|صنف|قطعه|products?)/g)
+ count.booking=last(/(\d+)\s*(?:فرع|فروع|branches)/g)
+ count.landing=last(/(\d+)\s*(?:اقسام|قسم|sections?)/g)
+ if(/فرع واحد|فرع بس|^فرع$/.test(text))count.booking=1
+ if(/فرعين/.test(text))count.booking=2
+ if(/منتج واحد/.test(text))count.shop=1
+ if(/صفحة واحدة|صفحه واحده/.test(text))count.pages=1
+ return count
+}
+function family(i){
+ return ['landing','','','list','booking','shop','shop','shop','shop'][i]||''
+}
+function infer(text){
+ if(/مش عايز حجز|بدون حجز|تعريفي بس|عرض الخدمات بس|منيو بس/.test(text))return 2
+ if(/حجز (مباشر|مؤكد|فوري)|يحجز|مواعيد متاح|ميعاد متاح|يختار معاد/.test(text))return 4
+ if(/^(عيادة|عياده|مطعم|مدونة|مدونه)$/.test(text))return 2
+ if(/عقارات|عقاري|شقق/.test(text))return 3
+ if(/دفع عند الاستلام|يدفع لما يستلم/.test(text))return 8
+ return localType(text)
+}
+$('brief').onkeydown=e=>{
+ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('analyze').click()}
+}
 $('analyze').onclick=async()=>{
- const text=$('brief').value.trim().toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
- if(!text)return notice('اكتب متطلبات المشروع أولًا.')
- notice('جاري تحليل المتطلبات…')
- $('analyze').disabled=$('brief').disabled=true
+ const original=$('brief').value.trim()
+ if(!original||busy)return
+ const text=normalize(original)
+ const prev=$('kind').value, oldFamily=family(prev)
+ const counts=numbers(text)
+ const bare=positive(text.replace(/^(?:خليهم|خليها|قصدي|لا)\s*/,'').replace(/^واحد[هة]?$/,'1').replace(/^اتنين$/,'2'))
+ if(bare&&!pending&&!$('pages').value)counts.pages=bare
+ if(bare&&pending)counts[pending==='pages'?'pages':oldFamily]=bare
+ if(bare&&!pending&&prev!==''&&oldFamily&&$('pages').value){notice('حدّد الرقم يخص الصفحات ولا '+$('unit').textContent+'؟');return}
+ if(bare&&!pending&&prev!=='')counts.pages=bare
+ const numeric=prev!==''&&(bare||Object.values(counts).some(Boolean)&&!text.replace(/\d+|صفحات|صفحة|صفحه|شاشات|عقارات|عقار|منتجات|منتج|فروع|فرع|اقسام|قسم|خليهم|خليها|بدل|قصدي|عدد|واتنين|فرعين|واحد|[و ،,.]/g,''))
+ busy=true
+ for(const id of ['fresh','brief','analyze','archive',...inputs])$(id).disabled=true
+ $('analyze').textContent='جاري التحديث…'
+ bubble(original,true)
+ notice('')
  try{
- ai=await api('ai',{text:text.replace(/\S+@\S+|\+?\d[\d -]{8,}/g,'…')}).catch(()=>({}))
+ const history=turns.map(t=>t.text+(t.ask?'\nQuestion: '+t.ask:'')).join('\n')
+ const context=turns.length?'Project history:\n'+history+'\nCurrent category: '+(guide[prev]?.[0]||'unknown')+'\nLatest reply: '+original:original
+ const clipped=context.length>9500?context.slice(0,1500)+'\n…\n'+context.slice(-7900):context
+ const fresh=numeric?null:await api('ai',{text:clipped.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\S+@\S+|\+?\d[\d -]{8,}/g,'…')}).catch(()=>({}))
  if(!session)return
- const type=ai.provider?(guide[ai.type]?ai.type:''):localType(text)
- $('mode').textContent=ai.provider?'تحليل Workers AI · راجع الأرقام المستخرجة':'تقدير محلي من دليل NasharHub '+(ai.error||'')
+ let type=numeric?Number(prev):fresh.provider&&guide[fresh.type]?fresh.type:infer(text)
+ if(turns.length&&/عرض الخدمات بس|عرض المنيو بس|تعريفي بس/.test(text))type=2
+ if(turns.length&&/حجز فوري|يحجز بنفسه|حجز مؤكد|مواعيد متاحة/.test(text)&&!/بدون|مش عايز/.test(text))type=4
+ if(type===''&&prev!=='')type=Number(prev)
+ const changed=String(type)!==prev
+ if(!numeric)ai=fresh.type===type?fresh:{type,provider:fresh.provider,error:fresh.error,tentative:true,question:/^عياد[ةه]$/.test(text)?'عرض الخدمات بس ولا حجز فوري؟':/^مطعم$/.test(text)?'عرض المنيو بس ولا توصيل أو حجز طاولات؟':''}
+ const group=family(type)
  $('kind').value=type
- $('pages').value=type===0?1:positive(text.match(/(\d+)\s*(?:صفح|pages?)/)?.[1])||positive(ai.pages)
- $('items').value=positive(text.match(/(\d+)\s*(?:منتج|فروع|فرع|أقسام|اقسام|عنصر|عقار|وحد[ةا]|إعلان|اعلان|properties|products?)/)?.[1])||positive(ai.items)
- $('size').value=''
+ $('pages').value=type===0?1:counts.pages||$('pages').value||positive(ai.pages)
+ $('items').value=group?(counts[group]||(oldFamily===group?$('items').value:'')||positive(ai.items)):''
+ if(changed||Object.values(counts).some(Boolean))$('size').value=''
+ $('mode').textContent=numeric?'تحديث الأرقام من دليل الشركة':ai.provider?'تحليل Workers AI':'تحليل محلي من دليل الشركة '+(ai.error||'')
  $('fields').hidden=false
  calculate()
- notice('')
- $('fields').scrollIntoView({behavior:'smooth',block:'start'})
- }finally{$('analyze').disabled=$('brief').disabled=false}
+ let ask=nextQuestion()
+ if(type!==''&&turns.length===0&&ai.tentative&&$('brief').value.trim().split(/\s+/).length<3&&$('clarify').textContent){ask=$('clarify').textContent;pending=''}
+ const summary=type===''?'':$('platform').textContent+($('output').hidden?' · '+$('why').textContent:'\n'+$('days').textContent+' · '+$('answer').textContent.split('\n')[1])
+ const reply=[summary,ask].filter(Boolean).join('\n\n')
+ turns.push({text:original,reply,ask:ask.endsWith('؟')?ask:''})
+ bubble(reply)
+ $('brief').value=''
+ $('brief').placeholder='اكتب ردك أو صحّح أي تفصيلة…'
+ persist()
+ }finally{
+ busy=false
+ for(const id of ['fresh','brief','analyze','archive',...inputs])$(id).disabled=false
+ $('analyze').textContent='إرسال ←'
+ }
 }
 $('kind').onchange=()=>{$('items').value=$('size').value='';ai={};$('mode').textContent='اختيار يدوي';calculate()}
 for(const id of ['pages','items','size','client'])$(id).oninput=()=>{if(!$('fields').hidden)calculate()}
+for(const id of inputs)$(id).addEventListener('change',()=>{if(!busy){nextQuestion();persist()}})
 function calculate(){
  $('output').hidden=true
  const value=$('kind').value
@@ -208,6 +321,7 @@ function calculate(){
  $('answer').textContent=['الصفحات: '+(pages||pageRange)+'   •   '+unit+': '+(items||scope),'التقنيات: '+tech,'سبب الاختيار: '+(ai.type===i&&ai.reason||reasons[i]),'بديل للمقارنة: '+guide[alternatives[i]][0]+' — '+reasons[alternatives[i]],'توزيع تقريبي للأيام خارج جداول الدليل',breakdown,'المدة لمحتوى جاهز بلغة واحدة. اللغات الإضافية والتكاملات الخاصة تحتاج مراجعة.'].join('\n')
  report=['NasharHub',...['title','days','answer','source'].map(id=>$(id).textContent)].join('\n')
  $('share').href='https://wa.me/?text='+encodeURIComponent(report)
+ if([0,1,3,4].includes(i))$('platform').textContent=guide[i][0]
  $('output').hidden=false
 }
 function renderHistory(){
@@ -215,19 +329,14 @@ function renderHistory(){
  records.forEach(record=>{
  const button=document.createElement('button')
  button.textContent=record.title+' · '+record.date
- button.onclick=()=>{
- $('brief').value=record.brief
- for(const id of ['kind','pages','items','size','client'])$(id).value=record[id]
- ai={};$('mode').textContent='إعادة حساب بالمدد الحالية'
- $('fields').hidden=false;$('history').open=false;calculate()
- }
+ button.onclick=()=>restore(record)
  $('list').append(button)
  })
 }
 $('remember').onclick=()=>{
  const record={title:$('title').textContent,date:new Date().toLocaleDateString('ar-EG')}
- for(const id of ['brief','kind','pages','items','size','client'])record[id]=$(id).value
- records=[record,...records].slice(0,50)
+ Object.assign(record,snapshot())
+ records=[record,...records.filter(r=>r.conversationId!==conversationId)].slice(0,50)
  localStorage.setItem(historyKey,JSON.stringify(records));renderHistory()
  $('remember').textContent='تم الحفظ'
  setTimeout(()=>$('remember').textContent='حفظ التقدير',1800)
